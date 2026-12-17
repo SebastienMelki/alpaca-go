@@ -46,7 +46,15 @@ type ReverseSplit struct {
 	// The record date for the corporate action.
 	RecordDate string `protobuf:"bytes,9,opt,name=record_date,json=recordDate,proto3" json:"record_date,omitempty"`
 	// The payable date for the corporate action.
-	PayableDate   string `protobuf:"bytes,10,opt,name=payable_date,json=payableDate,proto3" json:"payable_date,omitempty"`
+	PayableDate string `protobuf:"bytes,10,opt,name=payable_date,json=payableDate,proto3" json:"payable_date,omitempty"`
+	// The new symbol, set only when the reverse split also changes the ticker.
+	NewSymbol string `protobuf:"bytes,11,opt,name=new_symbol,json=newSymbol,proto3" json:"new_symbol,omitempty"`
+	// The new ISIN identifier.
+	NewIsin string `protobuf:"bytes,12,opt,name=new_isin,json=newIsin,proto3" json:"new_isin,omitempty"`
+	// The old ISIN identifier.
+	OldIsin string `protobuf:"bytes,13,opt,name=old_isin,json=oldIsin,proto3" json:"old_isin,omitempty"`
+	// The currency of the corporate action (ISO 4217).
+	Currency      string `protobuf:"bytes,14,opt,name=currency,proto3" json:"currency,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -151,6 +159,34 @@ func (x *ReverseSplit) GetPayableDate() string {
 	return ""
 }
 
+func (x *ReverseSplit) GetNewSymbol() string {
+	if x != nil {
+		return x.NewSymbol
+	}
+	return ""
+}
+
+func (x *ReverseSplit) GetNewIsin() string {
+	if x != nil {
+		return x.NewIsin
+	}
+	return ""
+}
+
+func (x *ReverseSplit) GetOldIsin() string {
+	if x != nil {
+		return x.OldIsin
+	}
+	return ""
+}
+
+func (x *ReverseSplit) GetCurrency() string {
+	if x != nil {
+		return x.Currency
+	}
+	return ""
+}
+
 // ForwardSplit represents a forward stock split corporate action.
 type ForwardSplit struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -174,8 +210,12 @@ type ForwardSplit struct {
 	PayableDate string `protobuf:"bytes,9,opt,name=payable_date,json=payableDate,proto3" json:"payable_date,omitempty"`
 	// The due bill redemption date.
 	DueBillRedemptionDate string `protobuf:"bytes,10,opt,name=due_bill_redemption_date,json=dueBillRedemptionDate,proto3" json:"due_bill_redemption_date,omitempty"`
-	unknownFields         protoimpl.UnknownFields
-	sizeCache             protoimpl.SizeCache
+	// The ISIN identifier.
+	Isin string `protobuf:"bytes,11,opt,name=isin,proto3" json:"isin,omitempty"`
+	// The currency of the corporate action (ISO 4217).
+	Currency      string `protobuf:"bytes,12,opt,name=currency,proto3" json:"currency,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ForwardSplit) Reset() {
@@ -278,6 +318,20 @@ func (x *ForwardSplit) GetDueBillRedemptionDate() string {
 	return ""
 }
 
+func (x *ForwardSplit) GetIsin() string {
+	if x != nil {
+		return x.Isin
+	}
+	return ""
+}
+
+func (x *ForwardSplit) GetCurrency() string {
+	if x != nil {
+		return x.Currency
+	}
+	return ""
+}
+
 // UnitSplit represents a unit split corporate action.
 type UnitSplit struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -306,7 +360,15 @@ type UnitSplit struct {
 	// The effective date marks the cutoff point for shareholders to be credited.
 	EffectiveDate string `protobuf:"bytes,12,opt,name=effective_date,json=effectiveDate,proto3" json:"effective_date,omitempty"`
 	// The payable date for the corporate action.
-	PayableDate   string `protobuf:"bytes,13,opt,name=payable_date,json=payableDate,proto3" json:"payable_date,omitempty"`
+	PayableDate string `protobuf:"bytes,13,opt,name=payable_date,json=payableDate,proto3" json:"payable_date,omitempty"`
+	// The old ISIN identifier.
+	OldIsin string `protobuf:"bytes,14,opt,name=old_isin,json=oldIsin,proto3" json:"old_isin,omitempty"`
+	// The new ISIN identifier.
+	NewIsin string `protobuf:"bytes,15,opt,name=new_isin,json=newIsin,proto3" json:"new_isin,omitempty"`
+	// The alternate ISIN identifier.
+	AlternateIsin string `protobuf:"bytes,16,opt,name=alternate_isin,json=alternateIsin,proto3" json:"alternate_isin,omitempty"`
+	// The currency of the corporate action (ISO 4217).
+	Currency      string `protobuf:"bytes,17,opt,name=currency,proto3" json:"currency,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -432,6 +494,34 @@ func (x *UnitSplit) GetPayableDate() string {
 	return ""
 }
 
+func (x *UnitSplit) GetOldIsin() string {
+	if x != nil {
+		return x.OldIsin
+	}
+	return ""
+}
+
+func (x *UnitSplit) GetNewIsin() string {
+	if x != nil {
+		return x.NewIsin
+	}
+	return ""
+}
+
+func (x *UnitSplit) GetAlternateIsin() string {
+	if x != nil {
+		return x.AlternateIsin
+	}
+	return ""
+}
+
+func (x *UnitSplit) GetCurrency() string {
+	if x != nil {
+		return x.Currency
+	}
+	return ""
+}
+
 // StockDividend represents a stock dividend corporate action.
 type StockDividend struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -450,7 +540,13 @@ type StockDividend struct {
 	// The record date for the corporate action.
 	RecordDate string `protobuf:"bytes,7,opt,name=record_date,json=recordDate,proto3" json:"record_date,omitempty"`
 	// The payable date for the corporate action.
-	PayableDate   string `protobuf:"bytes,8,opt,name=payable_date,json=payableDate,proto3" json:"payable_date,omitempty"`
+	PayableDate string `protobuf:"bytes,8,opt,name=payable_date,json=payableDate,proto3" json:"payable_date,omitempty"`
+	// The additional shares received per share held (0.05 for a 5% stock dividend).
+	AdditionalRate float64 `protobuf:"fixed64,9,opt,name=additional_rate,json=additionalRate,proto3" json:"additional_rate,omitempty"`
+	// The ISIN identifier.
+	Isin string `protobuf:"bytes,10,opt,name=isin,proto3" json:"isin,omitempty"`
+	// The currency of the corporate action (ISO 4217).
+	Currency      string `protobuf:"bytes,11,opt,name=currency,proto3" json:"currency,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -541,6 +637,27 @@ func (x *StockDividend) GetPayableDate() string {
 	return ""
 }
 
+func (x *StockDividend) GetAdditionalRate() float64 {
+	if x != nil {
+		return x.AdditionalRate
+	}
+	return 0
+}
+
+func (x *StockDividend) GetIsin() string {
+	if x != nil {
+		return x.Isin
+	}
+	return ""
+}
+
+func (x *StockDividend) GetCurrency() string {
+	if x != nil {
+		return x.Currency
+	}
+	return ""
+}
+
 // CashDividend represents a cash dividend corporate action.
 type CashDividend struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -568,8 +685,14 @@ type CashDividend struct {
 	DueBillOnDate string `protobuf:"bytes,11,opt,name=due_bill_on_date,json=dueBillOnDate,proto3" json:"due_bill_on_date,omitempty"`
 	// The due bill off date.
 	DueBillOffDate string `protobuf:"bytes,12,opt,name=due_bill_off_date,json=dueBillOffDate,proto3" json:"due_bill_off_date,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	// The dividend sub-type: interest or return_of_capital. Empty for a regular dividend.
+	SubType string `protobuf:"bytes,13,opt,name=sub_type,json=subType,proto3" json:"sub_type,omitempty"`
+	// The ISIN identifier.
+	Isin string `protobuf:"bytes,14,opt,name=isin,proto3" json:"isin,omitempty"`
+	// The currency of the corporate action (ISO 4217).
+	Currency      string `protobuf:"bytes,15,opt,name=currency,proto3" json:"currency,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *CashDividend) Reset() {
@@ -686,6 +809,27 @@ func (x *CashDividend) GetDueBillOffDate() string {
 	return ""
 }
 
+func (x *CashDividend) GetSubType() string {
+	if x != nil {
+		return x.SubType
+	}
+	return ""
+}
+
+func (x *CashDividend) GetIsin() string {
+	if x != nil {
+		return x.Isin
+	}
+	return ""
+}
+
+func (x *CashDividend) GetCurrency() string {
+	if x != nil {
+		return x.Currency
+	}
+	return ""
+}
+
 // SpinOff represents a spin-off corporate action.
 type SpinOff struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -713,8 +857,14 @@ type SpinOff struct {
 	PayableDate string `protobuf:"bytes,11,opt,name=payable_date,json=payableDate,proto3" json:"payable_date,omitempty"`
 	// The due bill redemption date.
 	DueBillRedemptionDate string `protobuf:"bytes,12,opt,name=due_bill_redemption_date,json=dueBillRedemptionDate,proto3" json:"due_bill_redemption_date,omitempty"`
-	unknownFields         protoimpl.UnknownFields
-	sizeCache             protoimpl.SizeCache
+	// The new ISIN identifier.
+	NewIsin string `protobuf:"bytes,13,opt,name=new_isin,json=newIsin,proto3" json:"new_isin,omitempty"`
+	// The source ISIN identifier.
+	SourceIsin string `protobuf:"bytes,14,opt,name=source_isin,json=sourceIsin,proto3" json:"source_isin,omitempty"`
+	// The currency of the corporate action (ISO 4217).
+	Currency      string `protobuf:"bytes,15,opt,name=currency,proto3" json:"currency,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *SpinOff) Reset() {
@@ -831,6 +981,27 @@ func (x *SpinOff) GetDueBillRedemptionDate() string {
 	return ""
 }
 
+func (x *SpinOff) GetNewIsin() string {
+	if x != nil {
+		return x.NewIsin
+	}
+	return ""
+}
+
+func (x *SpinOff) GetSourceIsin() string {
+	if x != nil {
+		return x.SourceIsin
+	}
+	return ""
+}
+
+func (x *SpinOff) GetCurrency() string {
+	if x != nil {
+		return x.Currency
+	}
+	return ""
+}
+
 // CashMerger represents a cash merger corporate action.
 type CashMerger struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -851,7 +1022,13 @@ type CashMerger struct {
 	// The effective date marks the cutoff point for shareholders to be credited.
 	EffectiveDate string `protobuf:"bytes,8,opt,name=effective_date,json=effectiveDate,proto3" json:"effective_date,omitempty"`
 	// The payable date for the corporate action.
-	PayableDate   string `protobuf:"bytes,9,opt,name=payable_date,json=payableDate,proto3" json:"payable_date,omitempty"`
+	PayableDate string `protobuf:"bytes,9,opt,name=payable_date,json=payableDate,proto3" json:"payable_date,omitempty"`
+	// The acquirer ISIN identifier.
+	AcquirerIsin string `protobuf:"bytes,10,opt,name=acquirer_isin,json=acquirerIsin,proto3" json:"acquirer_isin,omitempty"`
+	// The acquiree ISIN identifier.
+	AcquireeIsin string `protobuf:"bytes,11,opt,name=acquiree_isin,json=acquireeIsin,proto3" json:"acquiree_isin,omitempty"`
+	// The currency of the corporate action (ISO 4217).
+	Currency      string `protobuf:"bytes,12,opt,name=currency,proto3" json:"currency,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -949,6 +1126,27 @@ func (x *CashMerger) GetPayableDate() string {
 	return ""
 }
 
+func (x *CashMerger) GetAcquirerIsin() string {
+	if x != nil {
+		return x.AcquirerIsin
+	}
+	return ""
+}
+
+func (x *CashMerger) GetAcquireeIsin() string {
+	if x != nil {
+		return x.AcquireeIsin
+	}
+	return ""
+}
+
+func (x *CashMerger) GetCurrency() string {
+	if x != nil {
+		return x.Currency
+	}
+	return ""
+}
+
 // StockMerger represents a stock merger corporate action.
 type StockMerger struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -971,7 +1169,13 @@ type StockMerger struct {
 	// The effective date marks the cutoff point for shareholders to be credited.
 	EffectiveDate string `protobuf:"bytes,9,opt,name=effective_date,json=effectiveDate,proto3" json:"effective_date,omitempty"`
 	// The payable date for the corporate action.
-	PayableDate   string `protobuf:"bytes,10,opt,name=payable_date,json=payableDate,proto3" json:"payable_date,omitempty"`
+	PayableDate string `protobuf:"bytes,10,opt,name=payable_date,json=payableDate,proto3" json:"payable_date,omitempty"`
+	// The acquirer ISIN identifier.
+	AcquirerIsin string `protobuf:"bytes,11,opt,name=acquirer_isin,json=acquirerIsin,proto3" json:"acquirer_isin,omitempty"`
+	// The acquiree ISIN identifier.
+	AcquireeIsin string `protobuf:"bytes,12,opt,name=acquiree_isin,json=acquireeIsin,proto3" json:"acquiree_isin,omitempty"`
+	// The currency of the corporate action (ISO 4217).
+	Currency      string `protobuf:"bytes,13,opt,name=currency,proto3" json:"currency,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1076,6 +1280,27 @@ func (x *StockMerger) GetPayableDate() string {
 	return ""
 }
 
+func (x *StockMerger) GetAcquirerIsin() string {
+	if x != nil {
+		return x.AcquirerIsin
+	}
+	return ""
+}
+
+func (x *StockMerger) GetAcquireeIsin() string {
+	if x != nil {
+		return x.AcquireeIsin
+	}
+	return ""
+}
+
+func (x *StockMerger) GetCurrency() string {
+	if x != nil {
+		return x.Currency
+	}
+	return ""
+}
+
 // StockAndCashMerger represents a stock and cash merger corporate action.
 type StockAndCashMerger struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -1100,7 +1325,13 @@ type StockAndCashMerger struct {
 	// The effective date marks the cutoff point for shareholders to be credited.
 	EffectiveDate string `protobuf:"bytes,10,opt,name=effective_date,json=effectiveDate,proto3" json:"effective_date,omitempty"`
 	// The payable date for the corporate action.
-	PayableDate   string `protobuf:"bytes,11,opt,name=payable_date,json=payableDate,proto3" json:"payable_date,omitempty"`
+	PayableDate string `protobuf:"bytes,11,opt,name=payable_date,json=payableDate,proto3" json:"payable_date,omitempty"`
+	// The acquirer ISIN identifier.
+	AcquirerIsin string `protobuf:"bytes,12,opt,name=acquirer_isin,json=acquirerIsin,proto3" json:"acquirer_isin,omitempty"`
+	// The acquiree ISIN identifier.
+	AcquireeIsin string `protobuf:"bytes,13,opt,name=acquiree_isin,json=acquireeIsin,proto3" json:"acquiree_isin,omitempty"`
+	// The currency of the corporate action (ISO 4217).
+	Currency      string `protobuf:"bytes,14,opt,name=currency,proto3" json:"currency,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1212,6 +1443,27 @@ func (x *StockAndCashMerger) GetPayableDate() string {
 	return ""
 }
 
+func (x *StockAndCashMerger) GetAcquirerIsin() string {
+	if x != nil {
+		return x.AcquirerIsin
+	}
+	return ""
+}
+
+func (x *StockAndCashMerger) GetAcquireeIsin() string {
+	if x != nil {
+		return x.AcquireeIsin
+	}
+	return ""
+}
+
+func (x *StockAndCashMerger) GetCurrency() string {
+	if x != nil {
+		return x.Currency
+	}
+	return ""
+}
+
 // Redemption represents a redemption corporate action.
 type Redemption struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -1226,7 +1478,11 @@ type Redemption struct {
 	// The date when the corporate action is processed by Alpaca.
 	ProcessDate string `protobuf:"bytes,5,opt,name=process_date,json=processDate,proto3" json:"process_date,omitempty"`
 	// The payable date for the corporate action.
-	PayableDate   string `protobuf:"bytes,6,opt,name=payable_date,json=payableDate,proto3" json:"payable_date,omitempty"`
+	PayableDate string `protobuf:"bytes,6,opt,name=payable_date,json=payableDate,proto3" json:"payable_date,omitempty"`
+	// The ISIN identifier.
+	Isin string `protobuf:"bytes,7,opt,name=isin,proto3" json:"isin,omitempty"`
+	// The currency of the corporate action (ISO 4217).
+	Currency      string `protobuf:"bytes,8,opt,name=currency,proto3" json:"currency,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1303,6 +1559,20 @@ func (x *Redemption) GetPayableDate() string {
 	return ""
 }
 
+func (x *Redemption) GetIsin() string {
+	if x != nil {
+		return x.Isin
+	}
+	return ""
+}
+
+func (x *Redemption) GetCurrency() string {
+	if x != nil {
+		return x.Currency
+	}
+	return ""
+}
+
 // NameChange represents a name/symbol change corporate action.
 type NameChange struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -1317,7 +1587,13 @@ type NameChange struct {
 	// The new CUSIP identifier.
 	NewCusip string `protobuf:"bytes,5,opt,name=new_cusip,json=newCusip,proto3" json:"new_cusip,omitempty"`
 	// The date when the corporate action is processed by Alpaca.
-	ProcessDate   string `protobuf:"bytes,6,opt,name=process_date,json=processDate,proto3" json:"process_date,omitempty"`
+	ProcessDate string `protobuf:"bytes,6,opt,name=process_date,json=processDate,proto3" json:"process_date,omitempty"`
+	// The old ISIN identifier.
+	OldIsin string `protobuf:"bytes,7,opt,name=old_isin,json=oldIsin,proto3" json:"old_isin,omitempty"`
+	// The new ISIN identifier.
+	NewIsin string `protobuf:"bytes,8,opt,name=new_isin,json=newIsin,proto3" json:"new_isin,omitempty"`
+	// The currency of the corporate action (ISO 4217).
+	Currency      string `protobuf:"bytes,9,opt,name=currency,proto3" json:"currency,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1394,6 +1670,27 @@ func (x *NameChange) GetProcessDate() string {
 	return ""
 }
 
+func (x *NameChange) GetOldIsin() string {
+	if x != nil {
+		return x.OldIsin
+	}
+	return ""
+}
+
+func (x *NameChange) GetNewIsin() string {
+	if x != nil {
+		return x.NewIsin
+	}
+	return ""
+}
+
+func (x *NameChange) GetCurrency() string {
+	if x != nil {
+		return x.Currency
+	}
+	return ""
+}
+
 // WorthlessRemoval represents a worthless removal corporate action.
 type WorthlessRemoval struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -1404,7 +1701,11 @@ type WorthlessRemoval struct {
 	// The CUSIP identifier.
 	Cusip string `protobuf:"bytes,3,opt,name=cusip,proto3" json:"cusip,omitempty"`
 	// The date when the corporate action is processed by Alpaca.
-	ProcessDate   string `protobuf:"bytes,4,opt,name=process_date,json=processDate,proto3" json:"process_date,omitempty"`
+	ProcessDate string `protobuf:"bytes,4,opt,name=process_date,json=processDate,proto3" json:"process_date,omitempty"`
+	// The ISIN identifier.
+	Isin string `protobuf:"bytes,5,opt,name=isin,proto3" json:"isin,omitempty"`
+	// The currency of the corporate action (ISO 4217).
+	Currency      string `protobuf:"bytes,6,opt,name=currency,proto3" json:"currency,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1467,6 +1768,20 @@ func (x *WorthlessRemoval) GetProcessDate() string {
 	return ""
 }
 
+func (x *WorthlessRemoval) GetIsin() string {
+	if x != nil {
+		return x.Isin
+	}
+	return ""
+}
+
+func (x *WorthlessRemoval) GetCurrency() string {
+	if x != nil {
+		return x.Currency
+	}
+	return ""
+}
+
 // RightsDistribution represents a rights distribution corporate action.
 type RightsDistribution struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -1492,8 +1807,14 @@ type RightsDistribution struct {
 	PayableDate string `protobuf:"bytes,10,opt,name=payable_date,json=payableDate,proto3" json:"payable_date,omitempty"`
 	// The expiration date for the rights.
 	ExpirationDate string `protobuf:"bytes,11,opt,name=expiration_date,json=expirationDate,proto3" json:"expiration_date,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	// The source ISIN identifier.
+	SourceIsin string `protobuf:"bytes,12,opt,name=source_isin,json=sourceIsin,proto3" json:"source_isin,omitempty"`
+	// The new ISIN identifier.
+	NewIsin string `protobuf:"bytes,13,opt,name=new_isin,json=newIsin,proto3" json:"new_isin,omitempty"`
+	// The currency of the corporate action (ISO 4217).
+	Currency      string `protobuf:"bytes,14,opt,name=currency,proto3" json:"currency,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *RightsDistribution) Reset() {
@@ -1603,6 +1924,526 @@ func (x *RightsDistribution) GetExpirationDate() string {
 	return ""
 }
 
+func (x *RightsDistribution) GetSourceIsin() string {
+	if x != nil {
+		return x.SourceIsin
+	}
+	return ""
+}
+
+func (x *RightsDistribution) GetNewIsin() string {
+	if x != nil {
+		return x.NewIsin
+	}
+	return ""
+}
+
+func (x *RightsDistribution) GetCurrency() string {
+	if x != nil {
+		return x.Currency
+	}
+	return ""
+}
+
+// PartialCall represents a partial call (partial redemption) corporate action.
+type PartialCall struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The internal Alpaca identifier of the corporate action.
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// The stock symbol.
+	Symbol string `protobuf:"bytes,2,opt,name=symbol,proto3" json:"symbol,omitempty"`
+	// The CUSIP identifier.
+	Cusip string `protobuf:"bytes,3,opt,name=cusip,proto3" json:"cusip,omitempty"`
+	// The ISIN identifier.
+	Isin string `protobuf:"bytes,4,opt,name=isin,proto3" json:"isin,omitempty"`
+	// The currency of the corporate action (ISO 4217).
+	Currency string `protobuf:"bytes,5,opt,name=currency,proto3" json:"currency,omitempty"`
+	// The call price.
+	Price float64 `protobuf:"fixed64,6,opt,name=price,proto3" json:"price,omitempty"`
+	// The dividend rate paid with the call.
+	DividendRate float64 `protobuf:"fixed64,7,opt,name=dividend_rate,json=dividendRate,proto3" json:"dividend_rate,omitempty"`
+	// The lottery type: original or supplemental.
+	LotteryType string `protobuf:"bytes,8,opt,name=lottery_type,json=lotteryType,proto3" json:"lottery_type,omitempty"`
+	// The lottery date.
+	LotteryDate string `protobuf:"bytes,9,opt,name=lottery_date,json=lotteryDate,proto3" json:"lottery_date,omitempty"`
+	// The date the lottery results are published.
+	ResultsPublicationDate string `protobuf:"bytes,10,opt,name=results_publication_date,json=resultsPublicationDate,proto3" json:"results_publication_date,omitempty"`
+	// The date when the corporate action is processed by Alpaca.
+	ProcessDate string `protobuf:"bytes,11,opt,name=process_date,json=processDate,proto3" json:"process_date,omitempty"`
+	// The record date for the corporate action.
+	RecordDate string `protobuf:"bytes,12,opt,name=record_date,json=recordDate,proto3" json:"record_date,omitempty"`
+	// The payable date for the corporate action.
+	PayableDate   string `protobuf:"bytes,13,opt,name=payable_date,json=payableDate,proto3" json:"payable_date,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PartialCall) Reset() {
+	*x = PartialCall{}
+	mi := &file_alpaca_marketdata_v1beta_corporate_actions_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PartialCall) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PartialCall) ProtoMessage() {}
+
+func (x *PartialCall) ProtoReflect() protoreflect.Message {
+	mi := &file_alpaca_marketdata_v1beta_corporate_actions_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PartialCall.ProtoReflect.Descriptor instead.
+func (*PartialCall) Descriptor() ([]byte, []int) {
+	return file_alpaca_marketdata_v1beta_corporate_actions_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *PartialCall) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *PartialCall) GetSymbol() string {
+	if x != nil {
+		return x.Symbol
+	}
+	return ""
+}
+
+func (x *PartialCall) GetCusip() string {
+	if x != nil {
+		return x.Cusip
+	}
+	return ""
+}
+
+func (x *PartialCall) GetIsin() string {
+	if x != nil {
+		return x.Isin
+	}
+	return ""
+}
+
+func (x *PartialCall) GetCurrency() string {
+	if x != nil {
+		return x.Currency
+	}
+	return ""
+}
+
+func (x *PartialCall) GetPrice() float64 {
+	if x != nil {
+		return x.Price
+	}
+	return 0
+}
+
+func (x *PartialCall) GetDividendRate() float64 {
+	if x != nil {
+		return x.DividendRate
+	}
+	return 0
+}
+
+func (x *PartialCall) GetLotteryType() string {
+	if x != nil {
+		return x.LotteryType
+	}
+	return ""
+}
+
+func (x *PartialCall) GetLotteryDate() string {
+	if x != nil {
+		return x.LotteryDate
+	}
+	return ""
+}
+
+func (x *PartialCall) GetResultsPublicationDate() string {
+	if x != nil {
+		return x.ResultsPublicationDate
+	}
+	return ""
+}
+
+func (x *PartialCall) GetProcessDate() string {
+	if x != nil {
+		return x.ProcessDate
+	}
+	return ""
+}
+
+func (x *PartialCall) GetRecordDate() string {
+	if x != nil {
+		return x.RecordDate
+	}
+	return ""
+}
+
+func (x *PartialCall) GetPayableDate() string {
+	if x != nil {
+		return x.PayableDate
+	}
+	return ""
+}
+
+// ReorganizationStockMovement is one security movement within a reorganization.
+type ReorganizationStockMovement struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The stock symbol.
+	Symbol string `protobuf:"bytes,1,opt,name=symbol,proto3" json:"symbol,omitempty"`
+	// The CUSIP identifier.
+	Cusip string `protobuf:"bytes,2,opt,name=cusip,proto3" json:"cusip,omitempty"`
+	// The ISIN identifier.
+	Isin string `protobuf:"bytes,3,opt,name=isin,proto3" json:"isin,omitempty"`
+	// The source rate.
+	SourceRate float64 `protobuf:"fixed64,4,opt,name=source_rate,json=sourceRate,proto3" json:"source_rate,omitempty"`
+	// The new rate.
+	NewRate       float64 `protobuf:"fixed64,5,opt,name=new_rate,json=newRate,proto3" json:"new_rate,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReorganizationStockMovement) Reset() {
+	*x = ReorganizationStockMovement{}
+	mi := &file_alpaca_marketdata_v1beta_corporate_actions_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReorganizationStockMovement) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReorganizationStockMovement) ProtoMessage() {}
+
+func (x *ReorganizationStockMovement) ProtoReflect() protoreflect.Message {
+	mi := &file_alpaca_marketdata_v1beta_corporate_actions_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReorganizationStockMovement.ProtoReflect.Descriptor instead.
+func (*ReorganizationStockMovement) Descriptor() ([]byte, []int) {
+	return file_alpaca_marketdata_v1beta_corporate_actions_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *ReorganizationStockMovement) GetSymbol() string {
+	if x != nil {
+		return x.Symbol
+	}
+	return ""
+}
+
+func (x *ReorganizationStockMovement) GetCusip() string {
+	if x != nil {
+		return x.Cusip
+	}
+	return ""
+}
+
+func (x *ReorganizationStockMovement) GetIsin() string {
+	if x != nil {
+		return x.Isin
+	}
+	return ""
+}
+
+func (x *ReorganizationStockMovement) GetSourceRate() float64 {
+	if x != nil {
+		return x.SourceRate
+	}
+	return 0
+}
+
+func (x *ReorganizationStockMovement) GetNewRate() float64 {
+	if x != nil {
+		return x.NewRate
+	}
+	return 0
+}
+
+// Reorganization represents a reorganization corporate action.
+type Reorganization struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The internal Alpaca identifier of the corporate action.
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// The stock symbol.
+	Symbol string `protobuf:"bytes,2,opt,name=symbol,proto3" json:"symbol,omitempty"`
+	// The CUSIP identifier.
+	Cusip string `protobuf:"bytes,3,opt,name=cusip,proto3" json:"cusip,omitempty"`
+	// The ISIN identifier.
+	Isin string `protobuf:"bytes,4,opt,name=isin,proto3" json:"isin,omitempty"`
+	// The currency of the corporate action (ISO 4217).
+	Currency string `protobuf:"bytes,5,opt,name=currency,proto3" json:"currency,omitempty"`
+	// The cash rate per share.
+	CashRate float64 `protobuf:"fixed64,6,opt,name=cash_rate,json=cashRate,proto3" json:"cash_rate,omitempty"`
+	// The security movements of the reorganization.
+	StockMovements []*ReorganizationStockMovement `protobuf:"bytes,7,rep,name=stock_movements,json=stockMovements,proto3" json:"stock_movements,omitempty"`
+	// The date when the corporate action is processed by Alpaca.
+	ProcessDate string `protobuf:"bytes,8,opt,name=process_date,json=processDate,proto3" json:"process_date,omitempty"`
+	// The effective date of the reorganization.
+	EffectiveDate string `protobuf:"bytes,9,opt,name=effective_date,json=effectiveDate,proto3" json:"effective_date,omitempty"`
+	// The payable date for the corporate action.
+	PayableDate   string `protobuf:"bytes,10,opt,name=payable_date,json=payableDate,proto3" json:"payable_date,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Reorganization) Reset() {
+	*x = Reorganization{}
+	mi := &file_alpaca_marketdata_v1beta_corporate_actions_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Reorganization) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Reorganization) ProtoMessage() {}
+
+func (x *Reorganization) ProtoReflect() protoreflect.Message {
+	mi := &file_alpaca_marketdata_v1beta_corporate_actions_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Reorganization.ProtoReflect.Descriptor instead.
+func (*Reorganization) Descriptor() ([]byte, []int) {
+	return file_alpaca_marketdata_v1beta_corporate_actions_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *Reorganization) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *Reorganization) GetSymbol() string {
+	if x != nil {
+		return x.Symbol
+	}
+	return ""
+}
+
+func (x *Reorganization) GetCusip() string {
+	if x != nil {
+		return x.Cusip
+	}
+	return ""
+}
+
+func (x *Reorganization) GetIsin() string {
+	if x != nil {
+		return x.Isin
+	}
+	return ""
+}
+
+func (x *Reorganization) GetCurrency() string {
+	if x != nil {
+		return x.Currency
+	}
+	return ""
+}
+
+func (x *Reorganization) GetCashRate() float64 {
+	if x != nil {
+		return x.CashRate
+	}
+	return 0
+}
+
+func (x *Reorganization) GetStockMovements() []*ReorganizationStockMovement {
+	if x != nil {
+		return x.StockMovements
+	}
+	return nil
+}
+
+func (x *Reorganization) GetProcessDate() string {
+	if x != nil {
+		return x.ProcessDate
+	}
+	return ""
+}
+
+func (x *Reorganization) GetEffectiveDate() string {
+	if x != nil {
+		return x.EffectiveDate
+	}
+	return ""
+}
+
+func (x *Reorganization) GetPayableDate() string {
+	if x != nil {
+		return x.PayableDate
+	}
+	return ""
+}
+
+// CapitalGainsDistribution represents a capital gains distribution corporate action.
+type CapitalGainsDistribution struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The internal Alpaca identifier of the corporate action.
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// The stock symbol.
+	Symbol string `protobuf:"bytes,2,opt,name=symbol,proto3" json:"symbol,omitempty"`
+	// The CUSIP identifier.
+	Cusip string `protobuf:"bytes,3,opt,name=cusip,proto3" json:"cusip,omitempty"`
+	// The ISIN identifier.
+	Isin string `protobuf:"bytes,4,opt,name=isin,proto3" json:"isin,omitempty"`
+	// The currency of the corporate action (ISO 4217).
+	Currency string `protobuf:"bytes,5,opt,name=currency,proto3" json:"currency,omitempty"`
+	// The long-term capital gains rate per share.
+	LongTermRate float64 `protobuf:"fixed64,6,opt,name=long_term_rate,json=longTermRate,proto3" json:"long_term_rate,omitempty"`
+	// The short-term capital gains rate per share.
+	ShortTermRate float64 `protobuf:"fixed64,7,opt,name=short_term_rate,json=shortTermRate,proto3" json:"short_term_rate,omitempty"`
+	// The date when the corporate action is processed by Alpaca.
+	ProcessDate string `protobuf:"bytes,8,opt,name=process_date,json=processDate,proto3" json:"process_date,omitempty"`
+	// The ex-date marks the cutoff point for shareholders to be credited.
+	ExDate string `protobuf:"bytes,9,opt,name=ex_date,json=exDate,proto3" json:"ex_date,omitempty"`
+	// The record date for the corporate action.
+	RecordDate string `protobuf:"bytes,10,opt,name=record_date,json=recordDate,proto3" json:"record_date,omitempty"`
+	// The payable date for the corporate action.
+	PayableDate   string `protobuf:"bytes,11,opt,name=payable_date,json=payableDate,proto3" json:"payable_date,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CapitalGainsDistribution) Reset() {
+	*x = CapitalGainsDistribution{}
+	mi := &file_alpaca_marketdata_v1beta_corporate_actions_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CapitalGainsDistribution) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CapitalGainsDistribution) ProtoMessage() {}
+
+func (x *CapitalGainsDistribution) ProtoReflect() protoreflect.Message {
+	mi := &file_alpaca_marketdata_v1beta_corporate_actions_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CapitalGainsDistribution.ProtoReflect.Descriptor instead.
+func (*CapitalGainsDistribution) Descriptor() ([]byte, []int) {
+	return file_alpaca_marketdata_v1beta_corporate_actions_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *CapitalGainsDistribution) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *CapitalGainsDistribution) GetSymbol() string {
+	if x != nil {
+		return x.Symbol
+	}
+	return ""
+}
+
+func (x *CapitalGainsDistribution) GetCusip() string {
+	if x != nil {
+		return x.Cusip
+	}
+	return ""
+}
+
+func (x *CapitalGainsDistribution) GetIsin() string {
+	if x != nil {
+		return x.Isin
+	}
+	return ""
+}
+
+func (x *CapitalGainsDistribution) GetCurrency() string {
+	if x != nil {
+		return x.Currency
+	}
+	return ""
+}
+
+func (x *CapitalGainsDistribution) GetLongTermRate() float64 {
+	if x != nil {
+		return x.LongTermRate
+	}
+	return 0
+}
+
+func (x *CapitalGainsDistribution) GetShortTermRate() float64 {
+	if x != nil {
+		return x.ShortTermRate
+	}
+	return 0
+}
+
+func (x *CapitalGainsDistribution) GetProcessDate() string {
+	if x != nil {
+		return x.ProcessDate
+	}
+	return ""
+}
+
+func (x *CapitalGainsDistribution) GetExDate() string {
+	if x != nil {
+		return x.ExDate
+	}
+	return ""
+}
+
+func (x *CapitalGainsDistribution) GetRecordDate() string {
+	if x != nil {
+		return x.RecordDate
+	}
+	return ""
+}
+
+func (x *CapitalGainsDistribution) GetPayableDate() string {
+	if x != nil {
+		return x.PayableDate
+	}
+	return ""
+}
+
 // CorporateActions contains all types of corporate actions grouped by type.
 type CorporateActions struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -1632,13 +2473,19 @@ type CorporateActions struct {
 	WorthlessRemovals []*WorthlessRemoval `protobuf:"bytes,12,rep,name=worthless_removals,json=worthlessRemovals,proto3" json:"worthless_removals,omitempty"`
 	// Rights distributions.
 	RightsDistributions []*RightsDistribution `protobuf:"bytes,13,rep,name=rights_distributions,json=rightsDistributions,proto3" json:"rights_distributions,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
+	// Partial calls.
+	PartialCalls []*PartialCall `protobuf:"bytes,14,rep,name=partial_calls,json=partialCalls,proto3" json:"partial_calls,omitempty"`
+	// Reorganizations.
+	Reorganizations []*Reorganization `protobuf:"bytes,15,rep,name=reorganizations,proto3" json:"reorganizations,omitempty"`
+	// Capital gains distributions.
+	CapitalGainsDistributions []*CapitalGainsDistribution `protobuf:"bytes,16,rep,name=capital_gains_distributions,json=capitalGainsDistributions,proto3" json:"capital_gains_distributions,omitempty"`
+	unknownFields             protoimpl.UnknownFields
+	sizeCache                 protoimpl.SizeCache
 }
 
 func (x *CorporateActions) Reset() {
 	*x = CorporateActions{}
-	mi := &file_alpaca_marketdata_v1beta_corporate_actions_proto_msgTypes[13]
+	mi := &file_alpaca_marketdata_v1beta_corporate_actions_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1650,7 +2497,7 @@ func (x *CorporateActions) String() string {
 func (*CorporateActions) ProtoMessage() {}
 
 func (x *CorporateActions) ProtoReflect() protoreflect.Message {
-	mi := &file_alpaca_marketdata_v1beta_corporate_actions_proto_msgTypes[13]
+	mi := &file_alpaca_marketdata_v1beta_corporate_actions_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1663,7 +2510,7 @@ func (x *CorporateActions) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CorporateActions.ProtoReflect.Descriptor instead.
 func (*CorporateActions) Descriptor() ([]byte, []int) {
-	return file_alpaca_marketdata_v1beta_corporate_actions_proto_rawDescGZIP(), []int{13}
+	return file_alpaca_marketdata_v1beta_corporate_actions_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *CorporateActions) GetReverseSplits() []*ReverseSplit {
@@ -1757,6 +2604,27 @@ func (x *CorporateActions) GetRightsDistributions() []*RightsDistribution {
 	return nil
 }
 
+func (x *CorporateActions) GetPartialCalls() []*PartialCall {
+	if x != nil {
+		return x.PartialCalls
+	}
+	return nil
+}
+
+func (x *CorporateActions) GetReorganizations() []*Reorganization {
+	if x != nil {
+		return x.Reorganizations
+	}
+	return nil
+}
+
+func (x *CorporateActions) GetCapitalGainsDistributions() []*CapitalGainsDistribution {
+	if x != nil {
+		return x.CapitalGainsDistributions
+	}
+	return nil
+}
+
 // GetCorporateActionsRequest is the request to get corporate actions data.
 type GetCorporateActionsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -1767,7 +2635,8 @@ type GetCorporateActionsRequest struct {
 	// A comma-separated list of corporate action types.
 	// Supported types: reverse_split, forward_split, unit_split, cash_dividend,
 	// stock_dividend, spin_off, cash_merger, stock_merger, stock_and_cash_merger,
-	// redemption, name_change, worthless_removal, rights_distribution.
+	// redemption, name_change, worthless_removal, rights_distribution,
+	// partial_call, reorganization, capital_gains_distribution.
 	Types string `protobuf:"bytes,3,opt,name=types,proto3" json:"types,omitempty"`
 	// The inclusive start of the interval. Format: YYYY-MM-DD. Default: current day.
 	Start string `protobuf:"bytes,4,opt,name=start,proto3" json:"start,omitempty"`
@@ -1781,14 +2650,20 @@ type GetCorporateActionsRequest struct {
 	// Pagination token for the next page.
 	PageToken string `protobuf:"bytes,8,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
 	// Sort data in ascending or descending order.
-	Sort          string `protobuf:"bytes,9,opt,name=sort,proto3" json:"sort,omitempty"`
+	Sort string `protobuf:"bytes,9,opt,name=sort,proto3" json:"sort,omitempty"`
+	// The region to filter by: us, non_us or all. Default: us.
+	Region string `protobuf:"bytes,10,opt,name=region,proto3" json:"region,omitempty"`
+	// The data quality to return: complete (default) leaves out unprocessed
+	// records missing required fields such as the ex-date or CUSIP/ISIN; all
+	// returns them too.
+	DataQuality   string `protobuf:"bytes,11,opt,name=data_quality,json=dataQuality,proto3" json:"data_quality,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *GetCorporateActionsRequest) Reset() {
 	*x = GetCorporateActionsRequest{}
-	mi := &file_alpaca_marketdata_v1beta_corporate_actions_proto_msgTypes[14]
+	mi := &file_alpaca_marketdata_v1beta_corporate_actions_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1800,7 +2675,7 @@ func (x *GetCorporateActionsRequest) String() string {
 func (*GetCorporateActionsRequest) ProtoMessage() {}
 
 func (x *GetCorporateActionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_alpaca_marketdata_v1beta_corporate_actions_proto_msgTypes[14]
+	mi := &file_alpaca_marketdata_v1beta_corporate_actions_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1813,7 +2688,7 @@ func (x *GetCorporateActionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetCorporateActionsRequest.ProtoReflect.Descriptor instead.
 func (*GetCorporateActionsRequest) Descriptor() ([]byte, []int) {
-	return file_alpaca_marketdata_v1beta_corporate_actions_proto_rawDescGZIP(), []int{14}
+	return file_alpaca_marketdata_v1beta_corporate_actions_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *GetCorporateActionsRequest) GetSymbols() string {
@@ -1879,6 +2754,20 @@ func (x *GetCorporateActionsRequest) GetSort() string {
 	return ""
 }
 
+func (x *GetCorporateActionsRequest) GetRegion() string {
+	if x != nil {
+		return x.Region
+	}
+	return ""
+}
+
+func (x *GetCorporateActionsRequest) GetDataQuality() string {
+	if x != nil {
+		return x.DataQuality
+	}
+	return ""
+}
+
 // GetCorporateActionsResponse is the response containing corporate actions data.
 type GetCorporateActionsResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -1892,7 +2781,7 @@ type GetCorporateActionsResponse struct {
 
 func (x *GetCorporateActionsResponse) Reset() {
 	*x = GetCorporateActionsResponse{}
-	mi := &file_alpaca_marketdata_v1beta_corporate_actions_proto_msgTypes[15]
+	mi := &file_alpaca_marketdata_v1beta_corporate_actions_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1904,7 +2793,7 @@ func (x *GetCorporateActionsResponse) String() string {
 func (*GetCorporateActionsResponse) ProtoMessage() {}
 
 func (x *GetCorporateActionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_alpaca_marketdata_v1beta_corporate_actions_proto_msgTypes[15]
+	mi := &file_alpaca_marketdata_v1beta_corporate_actions_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1917,7 +2806,7 @@ func (x *GetCorporateActionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetCorporateActionsResponse.ProtoReflect.Descriptor instead.
 func (*GetCorporateActionsResponse) Descriptor() ([]byte, []int) {
-	return file_alpaca_marketdata_v1beta_corporate_actions_proto_rawDescGZIP(), []int{15}
+	return file_alpaca_marketdata_v1beta_corporate_actions_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *GetCorporateActionsResponse) GetCorporateActions() *CorporateActions {
@@ -1938,7 +2827,7 @@ var File_alpaca_marketdata_v1beta_corporate_actions_proto protoreflect.FileDescr
 
 const file_alpaca_marketdata_v1beta_corporate_actions_proto_rawDesc = "" +
 	"\n" +
-	"0alpaca/marketdata/v1beta/corporate_actions.proto\x12\x18alpaca.marketdata.v1beta\x1a\x1bbuf/validate/validate.proto\x1a\x1csebuf/http/annotations.proto\"\xdb\x03\n" +
+	"0alpaca/marketdata/v1beta/corporate_actions.proto\x12\x18alpaca.marketdata.v1beta\x1a\x1bbuf/validate/validate.proto\x1a\x1csebuf/http/annotations.proto\"\xe3\x04\n" +
 	"\fReverseSplit\x12:\n" +
 	"\x02id\x18\x01 \x01(\tB*\xba\xb5\x18&\n" +
 	"$913de862-c02c-46dc-a89c-fc8779a50d30R\x02id\x12\"\n" +
@@ -1966,7 +2855,15 @@ const file_alpaca_marketdata_v1beta_corporate_actions_proto_rawDesc = "" +
 	"\fpayable_date\x18\n" +
 	" \x01(\tB\x10\xba\xb5\x18\f\n" +
 	"\n" +
-	"2023-08-24R\vpayableDate\"\xef\x03\n" +
+	"2023-08-24R\vpayableDate\x12)\n" +
+	"\n" +
+	"new_symbol\x18\v \x01(\tB\n" +
+	"\xba\xb5\x18\x06\n" +
+	"\x04SLTER\tnewSymbol\x12\x19\n" +
+	"\bnew_isin\x18\f \x01(\tR\anewIsin\x12\x19\n" +
+	"\bold_isin\x18\r \x01(\tR\aoldIsin\x12%\n" +
+	"\bcurrency\x18\x0e \x01(\tB\t\xba\xb5\x18\x05\n" +
+	"\x03USDR\bcurrency\"\xaa\x04\n" +
 	"\fForwardSplit\x12:\n" +
 	"\x02id\x18\x01 \x01(\tB*\xba\xb5\x18&\n" +
 	"$189bd849-ab9f-4b4d-aaaa-a6d415fd976dR\x02id\x12!\n" +
@@ -1994,7 +2891,10 @@ const file_alpaca_marketdata_v1beta_corporate_actions_proto_rawDesc = "" +
 	"\x18due_bill_redemption_date\x18\n" +
 	" \x01(\tB\x10\xba\xb5\x18\f\n" +
 	"\n" +
-	"2023-08-23R\x15dueBillRedemptionDate\"\x8c\x05\n" +
+	"2023-08-23R\x15dueBillRedemptionDate\x12\x12\n" +
+	"\x04isin\x18\v \x01(\tR\x04isin\x12%\n" +
+	"\bcurrency\x18\f \x01(\tB\t\xba\xb5\x18\x05\n" +
+	"\x03USDR\bcurrency\"\x90\x06\n" +
 	"\tUnitSplit\x12:\n" +
 	"\x02id\x18\x01 \x01(\tB*\xba\xb5\x18&\n" +
 	"$3e68e87e-ae95-4d68-91d1-715d52ef143aR\x02id\x12*\n" +
@@ -2028,7 +2928,12 @@ const file_alpaca_marketdata_v1beta_corporate_actions_proto_rawDesc = "" +
 	"2023-03-01R\reffectiveDate\x123\n" +
 	"\fpayable_date\x18\r \x01(\tB\x10\xba\xb5\x18\f\n" +
 	"\n" +
-	"2023-03-01R\vpayableDate\"\xfe\x02\n" +
+	"2023-03-01R\vpayableDate\x12\x19\n" +
+	"\bold_isin\x18\x0e \x01(\tR\aoldIsin\x12\x19\n" +
+	"\bnew_isin\x18\x0f \x01(\tR\anewIsin\x12%\n" +
+	"\x0ealternate_isin\x18\x10 \x01(\tR\ralternateIsin\x12%\n" +
+	"\bcurrency\x18\x11 \x01(\tB\t\xba\xb5\x18\x05\n" +
+	"\x03USDR\bcurrency\"\xee\x03\n" +
 	"\rStockDividend\x12:\n" +
 	"\x02id\x18\x01 \x01(\tB*\xba\xb5\x18&\n" +
 	"$3ae94c30-2d37-473a-bf29-5f7b4ab6d3caR\x02id\x12\"\n" +
@@ -2052,7 +2957,14 @@ const file_alpaca_marketdata_v1beta_corporate_actions_proto_rawDesc = "" +
 	"recordDate\x123\n" +
 	"\fpayable_date\x18\b \x01(\tB\x10\xba\xb5\x18\f\n" +
 	"\n" +
-	"2023-05-05R\vpayableDate\"\x9f\x04\n" +
+	"2023-05-05R\vpayableDate\x123\n" +
+	"\x0fadditional_rate\x18\t \x01(\x01B\n" +
+	"\xba\xb5\x18\x06\n" +
+	"\x040.05R\x0eadditionalRate\x12\x12\n" +
+	"\x04isin\x18\n" +
+	" \x01(\tR\x04isin\x12%\n" +
+	"\bcurrency\x18\v \x01(\tB\t\xba\xb5\x18\x05\n" +
+	"\x03USDR\bcurrency\"\x8e\x05\n" +
 	"\fCashDividend\x12:\n" +
 	"\x02id\x18\x01 \x01(\tB*\xba\xb5\x18&\n" +
 	"$11cfd108-292e-4cc6-bfbf-5999cdbc4029R\x02id\x12!\n" +
@@ -2081,7 +2993,12 @@ const file_alpaca_marketdata_v1beta_corporate_actions_proto_rawDesc = "" +
 	"\n" +
 	"2023-05-19R\vpayableDate\x12'\n" +
 	"\x10due_bill_on_date\x18\v \x01(\tR\rdueBillOnDate\x12)\n" +
-	"\x11due_bill_off_date\x18\f \x01(\tR\x0edueBillOffDate\"\xc3\x04\n" +
+	"\x11due_bill_off_date\x18\f \x01(\tR\x0edueBillOffDate\x122\n" +
+	"\bsub_type\x18\r \x01(\tB\x17\xba\xb5\x18\x13\n" +
+	"\x11return_of_capitalR\asubType\x12\x12\n" +
+	"\x04isin\x18\x0e \x01(\tR\x04isin\x12%\n" +
+	"\bcurrency\x18\x0f \x01(\tB\t\xba\xb5\x18\x05\n" +
+	"\x03USDR\bcurrency\"\xa6\x05\n" +
 	"\aSpinOff\x12:\n" +
 	"\x02id\x18\x01 \x01(\tB*\xba\xb5\x18&\n" +
 	"$82e602f6-35bc-4651-a5dd-f6d88ff37c55R\x02id\x12/\n" +
@@ -2112,7 +3029,12 @@ const file_alpaca_marketdata_v1beta_corporate_actions_proto_rawDesc = "" +
 	"2023-08-15R\n" +
 	"recordDate\x12!\n" +
 	"\fpayable_date\x18\v \x01(\tR\vpayableDate\x127\n" +
-	"\x18due_bill_redemption_date\x18\f \x01(\tR\x15dueBillRedemptionDate\"\xc8\x03\n" +
+	"\x18due_bill_redemption_date\x18\f \x01(\tR\x15dueBillRedemptionDate\x12\x19\n" +
+	"\bnew_isin\x18\r \x01(\tR\anewIsin\x12\x1f\n" +
+	"\vsource_isin\x18\x0e \x01(\tR\n" +
+	"sourceIsin\x12%\n" +
+	"\bcurrency\x18\x0f \x01(\tB\t\xba\xb5\x18\x05\n" +
+	"\x03USDR\bcurrency\"\xb9\x04\n" +
 	"\n" +
 	"CashMerger\x12:\n" +
 	"\x02id\x18\x01 \x01(\tB*\xba\xb5\x18&\n" +
@@ -2135,7 +3057,12 @@ const file_alpaca_marketdata_v1beta_corporate_actions_proto_rawDesc = "" +
 	"2023-07-17R\reffectiveDate\x123\n" +
 	"\fpayable_date\x18\t \x01(\tB\x10\xba\xb5\x18\f\n" +
 	"\n" +
-	"2023-07-17R\vpayableDate\"\xa4\x04\n" +
+	"2023-07-17R\vpayableDate\x12#\n" +
+	"\racquirer_isin\x18\n" +
+	" \x01(\tR\facquirerIsin\x12#\n" +
+	"\racquiree_isin\x18\v \x01(\tR\facquireeIsin\x12%\n" +
+	"\bcurrency\x18\f \x01(\tB\t\xba\xb5\x18\x05\n" +
+	"\x03USDR\bcurrency\"\x95\x05\n" +
 	"\vStockMerger\x12:\n" +
 	"\x02id\x18\x01 \x01(\tB*\xba\xb5\x18&\n" +
 	"$728f8cb2-a00e-4bc7-ad14-d15fe82bbcffR\x02id\x122\n" +
@@ -2160,7 +3087,11 @@ const file_alpaca_marketdata_v1beta_corporate_actions_proto_rawDesc = "" +
 	"\fpayable_date\x18\n" +
 	" \x01(\tB\x10\xba\xb5\x18\f\n" +
 	"\n" +
-	"2023-07-20R\vpayableDate\"\xd6\x04\n" +
+	"2023-07-20R\vpayableDate\x12#\n" +
+	"\racquirer_isin\x18\v \x01(\tR\facquirerIsin\x12#\n" +
+	"\racquiree_isin\x18\f \x01(\tR\facquireeIsin\x12%\n" +
+	"\bcurrency\x18\r \x01(\tB\t\xba\xb5\x18\x05\n" +
+	"\x03USDR\bcurrency\"\xc7\x05\n" +
 	"\x12StockAndCashMerger\x12:\n" +
 	"\x02id\x18\x01 \x01(\tB*\xba\xb5\x18&\n" +
 	"$e5248356-2c06-42cf-aeb9-1595bd616cdbR\x02id\x123\n" +
@@ -2189,7 +3120,11 @@ const file_alpaca_marketdata_v1beta_corporate_actions_proto_rawDesc = "" +
 	"2023-07-18R\reffectiveDate\x123\n" +
 	"\fpayable_date\x18\v \x01(\tB\x10\xba\xb5\x18\f\n" +
 	"\n" +
-	"2023-07-18R\vpayableDate\"\xa2\x02\n" +
+	"2023-07-18R\vpayableDate\x12#\n" +
+	"\racquirer_isin\x18\f \x01(\tR\facquirerIsin\x12#\n" +
+	"\racquiree_isin\x18\r \x01(\tR\facquireeIsin\x12%\n" +
+	"\bcurrency\x18\x0e \x01(\tB\t\xba\xb5\x18\x05\n" +
+	"\x03USDR\bcurrency\"\xdd\x02\n" +
 	"\n" +
 	"Redemption\x12:\n" +
 	"\x02id\x18\x01 \x01(\tB*\xba\xb5\x18&\n" +
@@ -2206,7 +3141,10 @@ const file_alpaca_marketdata_v1beta_corporate_actions_proto_rawDesc = "" +
 	"2023-06-13R\vprocessDate\x123\n" +
 	"\fpayable_date\x18\x06 \x01(\tB\x10\xba\xb5\x18\f\n" +
 	"\n" +
-	"2023-06-13R\vpayableDate\"\xae\x02\n" +
+	"2023-06-13R\vpayableDate\x12\x12\n" +
+	"\x04isin\x18\a \x01(\tR\x04isin\x12%\n" +
+	"\bcurrency\x18\b \x01(\tB\t\xba\xb5\x18\x05\n" +
+	"\x03USDR\bcurrency\"\x8b\x03\n" +
 	"\n" +
 	"NameChange\x12:\n" +
 	"\x02id\x18\x01 \x01(\tB*\xba\xb5\x18&\n" +
@@ -2224,7 +3162,11 @@ const file_alpaca_marketdata_v1beta_corporate_actions_proto_rawDesc = "" +
 	"\tY9390M103R\bnewCusip\x123\n" +
 	"\fprocess_date\x18\x06 \x01(\tB\x10\xba\xb5\x18\f\n" +
 	"\n" +
-	"2023-08-15R\vprocessDate\"\xce\x01\n" +
+	"2023-08-15R\vprocessDate\x12\x19\n" +
+	"\bold_isin\x18\a \x01(\tR\aoldIsin\x12\x19\n" +
+	"\bnew_isin\x18\b \x01(\tR\anewIsin\x12%\n" +
+	"\bcurrency\x18\t \x01(\tB\t\xba\xb5\x18\x05\n" +
+	"\x03USDR\bcurrency\"\x89\x02\n" +
 	"\x10WorthlessRemoval\x12:\n" +
 	"\x02id\x18\x01 \x01(\tB*\xba\xb5\x18&\n" +
 	"$106c2149-ee04-4d2e-a943-98dbb4d21a3cR\x02id\x12\"\n" +
@@ -2235,7 +3177,10 @@ const file_alpaca_marketdata_v1beta_corporate_actions_proto_rawDesc = "" +
 	"\t078771300R\x05cusip\x123\n" +
 	"\fprocess_date\x18\x04 \x01(\tB\x10\xba\xb5\x18\f\n" +
 	"\n" +
-	"2024-12-19R\vprocessDate\"\xb1\x04\n" +
+	"2024-12-19R\vprocessDate\x12\x12\n" +
+	"\x04isin\x18\x05 \x01(\tR\x04isin\x12%\n" +
+	"\bcurrency\x18\x06 \x01(\tB\t\xba\xb5\x18\x05\n" +
+	"\x03USDR\bcurrency\"\x94\x05\n" +
 	"\x12RightsDistribution\x12:\n" +
 	"\x02id\x18\x01 \x01(\tB*\xba\xb5\x18&\n" +
 	"$69794cfd-0adc-4e11-9211-9210a9cf8932R\x02id\x12.\n" +
@@ -2267,7 +3212,62 @@ const file_alpaca_marketdata_v1beta_corporate_actions_proto_rawDesc = "" +
 	"2024-04-19R\vpayableDate\x129\n" +
 	"\x0fexpiration_date\x18\v \x01(\tB\x10\xba\xb5\x18\f\n" +
 	"\n" +
-	"2024-05-14R\x0eexpirationDate\"\x9c\b\n" +
+	"2024-05-14R\x0eexpirationDate\x12\x1f\n" +
+	"\vsource_isin\x18\f \x01(\tR\n" +
+	"sourceIsin\x12\x19\n" +
+	"\bnew_isin\x18\r \x01(\tR\anewIsin\x12%\n" +
+	"\bcurrency\x18\x0e \x01(\tB\t\xba\xb5\x18\x05\n" +
+	"\x03USDR\bcurrency\"\x9d\x03\n" +
+	"\vPartialCall\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
+	"\x06symbol\x18\x02 \x01(\tR\x06symbol\x12\x14\n" +
+	"\x05cusip\x18\x03 \x01(\tR\x05cusip\x12\x12\n" +
+	"\x04isin\x18\x04 \x01(\tR\x04isin\x12\x1a\n" +
+	"\bcurrency\x18\x05 \x01(\tR\bcurrency\x12\x14\n" +
+	"\x05price\x18\x06 \x01(\x01R\x05price\x12#\n" +
+	"\rdividend_rate\x18\a \x01(\x01R\fdividendRate\x12!\n" +
+	"\flottery_type\x18\b \x01(\tR\vlotteryType\x12!\n" +
+	"\flottery_date\x18\t \x01(\tR\vlotteryDate\x128\n" +
+	"\x18results_publication_date\x18\n" +
+	" \x01(\tR\x16resultsPublicationDate\x12!\n" +
+	"\fprocess_date\x18\v \x01(\tR\vprocessDate\x12\x1f\n" +
+	"\vrecord_date\x18\f \x01(\tR\n" +
+	"recordDate\x12!\n" +
+	"\fpayable_date\x18\r \x01(\tR\vpayableDate\"\x9b\x01\n" +
+	"\x1bReorganizationStockMovement\x12\x16\n" +
+	"\x06symbol\x18\x01 \x01(\tR\x06symbol\x12\x14\n" +
+	"\x05cusip\x18\x02 \x01(\tR\x05cusip\x12\x12\n" +
+	"\x04isin\x18\x03 \x01(\tR\x04isin\x12\x1f\n" +
+	"\vsource_rate\x18\x04 \x01(\x01R\n" +
+	"sourceRate\x12\x19\n" +
+	"\bnew_rate\x18\x05 \x01(\x01R\anewRate\"\xe8\x02\n" +
+	"\x0eReorganization\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
+	"\x06symbol\x18\x02 \x01(\tR\x06symbol\x12\x14\n" +
+	"\x05cusip\x18\x03 \x01(\tR\x05cusip\x12\x12\n" +
+	"\x04isin\x18\x04 \x01(\tR\x04isin\x12\x1a\n" +
+	"\bcurrency\x18\x05 \x01(\tR\bcurrency\x12\x1b\n" +
+	"\tcash_rate\x18\x06 \x01(\x01R\bcashRate\x12^\n" +
+	"\x0fstock_movements\x18\a \x03(\v25.alpaca.marketdata.v1beta.ReorganizationStockMovementR\x0estockMovements\x12!\n" +
+	"\fprocess_date\x18\b \x01(\tR\vprocessDate\x12%\n" +
+	"\x0eeffective_date\x18\t \x01(\tR\reffectiveDate\x12!\n" +
+	"\fpayable_date\x18\n" +
+	" \x01(\tR\vpayableDate\"\xd6\x02\n" +
+	"\x18CapitalGainsDistribution\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
+	"\x06symbol\x18\x02 \x01(\tR\x06symbol\x12\x14\n" +
+	"\x05cusip\x18\x03 \x01(\tR\x05cusip\x12\x12\n" +
+	"\x04isin\x18\x04 \x01(\tR\x04isin\x12\x1a\n" +
+	"\bcurrency\x18\x05 \x01(\tR\bcurrency\x12$\n" +
+	"\x0elong_term_rate\x18\x06 \x01(\x01R\flongTermRate\x12&\n" +
+	"\x0fshort_term_rate\x18\a \x01(\x01R\rshortTermRate\x12!\n" +
+	"\fprocess_date\x18\b \x01(\tR\vprocessDate\x12\x17\n" +
+	"\aex_date\x18\t \x01(\tR\x06exDate\x12\x1f\n" +
+	"\vrecord_date\x18\n" +
+	" \x01(\tR\n" +
+	"recordDate\x12!\n" +
+	"\fpayable_date\x18\v \x01(\tR\vpayableDate\"\xb0\n" +
+	"\n" +
 	"\x10CorporateActions\x12M\n" +
 	"\x0ereverse_splits\x18\x01 \x03(\v2&.alpaca.marketdata.v1beta.ReverseSplitR\rreverseSplits\x12M\n" +
 	"\x0eforward_splits\x18\x02 \x03(\v2&.alpaca.marketdata.v1beta.ForwardSplitR\rforwardSplits\x12D\n" +
@@ -2283,7 +3283,10 @@ const file_alpaca_marketdata_v1beta_corporate_actions_proto_rawDesc = "" +
 	" \x03(\v2$.alpaca.marketdata.v1beta.RedemptionR\vredemptions\x12G\n" +
 	"\fname_changes\x18\v \x03(\v2$.alpaca.marketdata.v1beta.NameChangeR\vnameChanges\x12Y\n" +
 	"\x12worthless_removals\x18\f \x03(\v2*.alpaca.marketdata.v1beta.WorthlessRemovalR\x11worthlessRemovals\x12_\n" +
-	"\x14rights_distributions\x18\r \x03(\v2,.alpaca.marketdata.v1beta.RightsDistributionR\x13rightsDistributions\"\xc1\x04\n" +
+	"\x14rights_distributions\x18\r \x03(\v2,.alpaca.marketdata.v1beta.RightsDistributionR\x13rightsDistributions\x12J\n" +
+	"\rpartial_calls\x18\x0e \x03(\v2%.alpaca.marketdata.v1beta.PartialCallR\fpartialCalls\x12R\n" +
+	"\x0freorganizations\x18\x0f \x03(\v2(.alpaca.marketdata.v1beta.ReorganizationR\x0freorganizations\x12r\n" +
+	"\x1bcapital_gains_distributions\x18\x10 \x03(\v22.alpaca.marketdata.v1beta.CapitalGainsDistributionR\x19capitalGainsDistributions\"\xb4\x05\n" +
 	"\x1aGetCorporateActionsRequest\x126\n" +
 	"\asymbols\x18\x01 \x01(\tB\x1c\xba\xb5\x18\v\n" +
 	"\tAAPL,TSLAµ\x18\t\n" +
@@ -2316,7 +3319,15 @@ const file_alpaca_marketdata_v1beta_corporate_actions_proto_rawDesc = "" +
 	"page_tokenR\tpageToken\x12'\n" +
 	"\x04sort\x18\t \x01(\tB\x13\xba\xb5\x18\x05\n" +
 	"\x03ascµ\x18\x06\n" +
-	"\x04sortR\x04sort\"\xb0\x01\n" +
+	"\x04sortR\x04sort\x12,\n" +
+	"\x06region\x18\n" +
+	" \x01(\tB\x14\xba\xb5\x18\x04\n" +
+	"\x02usµ\x18\b\n" +
+	"\x06regionR\x06region\x12C\n" +
+	"\fdata_quality\x18\v \x01(\tB \xba\xb5\x18\n" +
+	"\n" +
+	"\bcompleteµ\x18\x0e\n" +
+	"\fdata_qualityR\vdataQuality\"\xb0\x01\n" +
 	"\x1bGetCorporateActionsResponse\x12W\n" +
 	"\x11corporate_actions\x18\x01 \x01(\v2*.alpaca.marketdata.v1beta.CorporateActionsR\x10corporateActions\x128\n" +
 	"\x0fnext_page_token\x18\x02 \x01(\tB\x0e\xba\xb5\x18\n" +
@@ -2336,7 +3347,7 @@ func file_alpaca_marketdata_v1beta_corporate_actions_proto_rawDescGZIP() []byte 
 	return file_alpaca_marketdata_v1beta_corporate_actions_proto_rawDescData
 }
 
-var file_alpaca_marketdata_v1beta_corporate_actions_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
+var file_alpaca_marketdata_v1beta_corporate_actions_proto_msgTypes = make([]protoimpl.MessageInfo, 20)
 var file_alpaca_marketdata_v1beta_corporate_actions_proto_goTypes = []any{
 	(*ReverseSplit)(nil),                // 0: alpaca.marketdata.v1beta.ReverseSplit
 	(*ForwardSplit)(nil),                // 1: alpaca.marketdata.v1beta.ForwardSplit
@@ -2351,30 +3362,38 @@ var file_alpaca_marketdata_v1beta_corporate_actions_proto_goTypes = []any{
 	(*NameChange)(nil),                  // 10: alpaca.marketdata.v1beta.NameChange
 	(*WorthlessRemoval)(nil),            // 11: alpaca.marketdata.v1beta.WorthlessRemoval
 	(*RightsDistribution)(nil),          // 12: alpaca.marketdata.v1beta.RightsDistribution
-	(*CorporateActions)(nil),            // 13: alpaca.marketdata.v1beta.CorporateActions
-	(*GetCorporateActionsRequest)(nil),  // 14: alpaca.marketdata.v1beta.GetCorporateActionsRequest
-	(*GetCorporateActionsResponse)(nil), // 15: alpaca.marketdata.v1beta.GetCorporateActionsResponse
+	(*PartialCall)(nil),                 // 13: alpaca.marketdata.v1beta.PartialCall
+	(*ReorganizationStockMovement)(nil), // 14: alpaca.marketdata.v1beta.ReorganizationStockMovement
+	(*Reorganization)(nil),              // 15: alpaca.marketdata.v1beta.Reorganization
+	(*CapitalGainsDistribution)(nil),    // 16: alpaca.marketdata.v1beta.CapitalGainsDistribution
+	(*CorporateActions)(nil),            // 17: alpaca.marketdata.v1beta.CorporateActions
+	(*GetCorporateActionsRequest)(nil),  // 18: alpaca.marketdata.v1beta.GetCorporateActionsRequest
+	(*GetCorporateActionsResponse)(nil), // 19: alpaca.marketdata.v1beta.GetCorporateActionsResponse
 }
 var file_alpaca_marketdata_v1beta_corporate_actions_proto_depIdxs = []int32{
-	0,  // 0: alpaca.marketdata.v1beta.CorporateActions.reverse_splits:type_name -> alpaca.marketdata.v1beta.ReverseSplit
-	1,  // 1: alpaca.marketdata.v1beta.CorporateActions.forward_splits:type_name -> alpaca.marketdata.v1beta.ForwardSplit
-	2,  // 2: alpaca.marketdata.v1beta.CorporateActions.unit_splits:type_name -> alpaca.marketdata.v1beta.UnitSplit
-	3,  // 3: alpaca.marketdata.v1beta.CorporateActions.stock_dividends:type_name -> alpaca.marketdata.v1beta.StockDividend
-	4,  // 4: alpaca.marketdata.v1beta.CorporateActions.cash_dividends:type_name -> alpaca.marketdata.v1beta.CashDividend
-	5,  // 5: alpaca.marketdata.v1beta.CorporateActions.spin_offs:type_name -> alpaca.marketdata.v1beta.SpinOff
-	6,  // 6: alpaca.marketdata.v1beta.CorporateActions.cash_mergers:type_name -> alpaca.marketdata.v1beta.CashMerger
-	7,  // 7: alpaca.marketdata.v1beta.CorporateActions.stock_mergers:type_name -> alpaca.marketdata.v1beta.StockMerger
-	8,  // 8: alpaca.marketdata.v1beta.CorporateActions.stock_and_cash_mergers:type_name -> alpaca.marketdata.v1beta.StockAndCashMerger
-	9,  // 9: alpaca.marketdata.v1beta.CorporateActions.redemptions:type_name -> alpaca.marketdata.v1beta.Redemption
-	10, // 10: alpaca.marketdata.v1beta.CorporateActions.name_changes:type_name -> alpaca.marketdata.v1beta.NameChange
-	11, // 11: alpaca.marketdata.v1beta.CorporateActions.worthless_removals:type_name -> alpaca.marketdata.v1beta.WorthlessRemoval
-	12, // 12: alpaca.marketdata.v1beta.CorporateActions.rights_distributions:type_name -> alpaca.marketdata.v1beta.RightsDistribution
-	13, // 13: alpaca.marketdata.v1beta.GetCorporateActionsResponse.corporate_actions:type_name -> alpaca.marketdata.v1beta.CorporateActions
-	14, // [14:14] is the sub-list for method output_type
-	14, // [14:14] is the sub-list for method input_type
-	14, // [14:14] is the sub-list for extension type_name
-	14, // [14:14] is the sub-list for extension extendee
-	0,  // [0:14] is the sub-list for field type_name
+	14, // 0: alpaca.marketdata.v1beta.Reorganization.stock_movements:type_name -> alpaca.marketdata.v1beta.ReorganizationStockMovement
+	0,  // 1: alpaca.marketdata.v1beta.CorporateActions.reverse_splits:type_name -> alpaca.marketdata.v1beta.ReverseSplit
+	1,  // 2: alpaca.marketdata.v1beta.CorporateActions.forward_splits:type_name -> alpaca.marketdata.v1beta.ForwardSplit
+	2,  // 3: alpaca.marketdata.v1beta.CorporateActions.unit_splits:type_name -> alpaca.marketdata.v1beta.UnitSplit
+	3,  // 4: alpaca.marketdata.v1beta.CorporateActions.stock_dividends:type_name -> alpaca.marketdata.v1beta.StockDividend
+	4,  // 5: alpaca.marketdata.v1beta.CorporateActions.cash_dividends:type_name -> alpaca.marketdata.v1beta.CashDividend
+	5,  // 6: alpaca.marketdata.v1beta.CorporateActions.spin_offs:type_name -> alpaca.marketdata.v1beta.SpinOff
+	6,  // 7: alpaca.marketdata.v1beta.CorporateActions.cash_mergers:type_name -> alpaca.marketdata.v1beta.CashMerger
+	7,  // 8: alpaca.marketdata.v1beta.CorporateActions.stock_mergers:type_name -> alpaca.marketdata.v1beta.StockMerger
+	8,  // 9: alpaca.marketdata.v1beta.CorporateActions.stock_and_cash_mergers:type_name -> alpaca.marketdata.v1beta.StockAndCashMerger
+	9,  // 10: alpaca.marketdata.v1beta.CorporateActions.redemptions:type_name -> alpaca.marketdata.v1beta.Redemption
+	10, // 11: alpaca.marketdata.v1beta.CorporateActions.name_changes:type_name -> alpaca.marketdata.v1beta.NameChange
+	11, // 12: alpaca.marketdata.v1beta.CorporateActions.worthless_removals:type_name -> alpaca.marketdata.v1beta.WorthlessRemoval
+	12, // 13: alpaca.marketdata.v1beta.CorporateActions.rights_distributions:type_name -> alpaca.marketdata.v1beta.RightsDistribution
+	13, // 14: alpaca.marketdata.v1beta.CorporateActions.partial_calls:type_name -> alpaca.marketdata.v1beta.PartialCall
+	15, // 15: alpaca.marketdata.v1beta.CorporateActions.reorganizations:type_name -> alpaca.marketdata.v1beta.Reorganization
+	16, // 16: alpaca.marketdata.v1beta.CorporateActions.capital_gains_distributions:type_name -> alpaca.marketdata.v1beta.CapitalGainsDistribution
+	17, // 17: alpaca.marketdata.v1beta.GetCorporateActionsResponse.corporate_actions:type_name -> alpaca.marketdata.v1beta.CorporateActions
+	18, // [18:18] is the sub-list for method output_type
+	18, // [18:18] is the sub-list for method input_type
+	18, // [18:18] is the sub-list for extension type_name
+	18, // [18:18] is the sub-list for extension extendee
+	0,  // [0:18] is the sub-list for field type_name
 }
 
 func init() { file_alpaca_marketdata_v1beta_corporate_actions_proto_init() }
@@ -2388,7 +3407,7 @@ func file_alpaca_marketdata_v1beta_corporate_actions_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_alpaca_marketdata_v1beta_corporate_actions_proto_rawDesc), len(file_alpaca_marketdata_v1beta_corporate_actions_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   16,
+			NumMessages:   20,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

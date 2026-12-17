@@ -620,6 +620,8 @@ var getCorporateActionsQueryParams = []QueryParamConfig{
 	{QueryName: "limit", FieldName: "limit", Required: false},
 	{QueryName: "page_token", FieldName: "page_token", Required: false},
 	{QueryName: "sort", FieldName: "sort", Required: false},
+	{QueryName: "region", FieldName: "region", Required: false},
+	{QueryName: "data_quality", FieldName: "data_quality", Required: false},
 }
 
 // getForexRatesPathParams contains path parameter configuration for GetForexRates

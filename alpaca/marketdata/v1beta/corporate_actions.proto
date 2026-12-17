@@ -38,6 +38,18 @@ message ReverseSplit {
 
   // The payable date for the corporate action.
   string payable_date = 10 [(sebuf.http.field_examples) = { values: ["2023-08-24"] }];
+
+  // The new symbol, set only when the reverse split also changes the ticker.
+  string new_symbol = 11 [(sebuf.http.field_examples) = { values: ["SLTE"] }];
+
+  // The new ISIN identifier.
+  string new_isin = 12;
+
+  // The old ISIN identifier.
+  string old_isin = 13;
+
+  // The currency of the corporate action (ISO 4217).
+  string currency = 14 [(sebuf.http.field_examples) = { values: ["USD"] }];
 }
 
 // ForwardSplit represents a forward stock split corporate action.
@@ -71,6 +83,12 @@ message ForwardSplit {
 
   // The due bill redemption date.
   string due_bill_redemption_date = 10 [(sebuf.http.field_examples) = { values: ["2023-08-23"] }];
+
+  // The ISIN identifier.
+  string isin = 11;
+
+  // The currency of the corporate action (ISO 4217).
+  string currency = 12 [(sebuf.http.field_examples) = { values: ["USD"] }];
 }
 
 // UnitSplit represents a unit split corporate action.
@@ -113,6 +131,18 @@ message UnitSplit {
 
   // The payable date for the corporate action.
   string payable_date = 13 [(sebuf.http.field_examples) = { values: ["2023-03-01"] }];
+
+  // The old ISIN identifier.
+  string old_isin = 14;
+
+  // The new ISIN identifier.
+  string new_isin = 15;
+
+  // The alternate ISIN identifier.
+  string alternate_isin = 16;
+
+  // The currency of the corporate action (ISO 4217).
+  string currency = 17 [(sebuf.http.field_examples) = { values: ["USD"] }];
 }
 
 // StockDividend represents a stock dividend corporate action.
@@ -140,6 +170,15 @@ message StockDividend {
 
   // The payable date for the corporate action.
   string payable_date = 8 [(sebuf.http.field_examples) = { values: ["2023-05-05"] }];
+
+  // The additional shares received per share held (0.05 for a 5% stock dividend).
+  double additional_rate = 9 [(sebuf.http.field_examples) = { values: ["0.05"] }];
+
+  // The ISIN identifier.
+  string isin = 10;
+
+  // The currency of the corporate action (ISO 4217).
+  string currency = 11 [(sebuf.http.field_examples) = { values: ["USD"] }];
 }
 
 // CashDividend represents a cash dividend corporate action.
@@ -179,6 +218,15 @@ message CashDividend {
 
   // The due bill off date.
   string due_bill_off_date = 12;
+
+  // The dividend sub-type: interest or return_of_capital. Empty for a regular dividend.
+  string sub_type = 13 [(sebuf.http.field_examples) = { values: ["return_of_capital"] }];
+
+  // The ISIN identifier.
+  string isin = 14;
+
+  // The currency of the corporate action (ISO 4217).
+  string currency = 15 [(sebuf.http.field_examples) = { values: ["USD"] }];
 }
 
 // SpinOff represents a spin-off corporate action.
@@ -218,6 +266,15 @@ message SpinOff {
 
   // The due bill redemption date.
   string due_bill_redemption_date = 12;
+
+  // The new ISIN identifier.
+  string new_isin = 13;
+
+  // The source ISIN identifier.
+  string source_isin = 14;
+
+  // The currency of the corporate action (ISO 4217).
+  string currency = 15 [(sebuf.http.field_examples) = { values: ["USD"] }];
 }
 
 // CashMerger represents a cash merger corporate action.
@@ -248,6 +305,15 @@ message CashMerger {
 
   // The payable date for the corporate action.
   string payable_date = 9 [(sebuf.http.field_examples) = { values: ["2023-07-17"] }];
+
+  // The acquirer ISIN identifier.
+  string acquirer_isin = 10;
+
+  // The acquiree ISIN identifier.
+  string acquiree_isin = 11;
+
+  // The currency of the corporate action (ISO 4217).
+  string currency = 12 [(sebuf.http.field_examples) = { values: ["USD"] }];
 }
 
 // StockMerger represents a stock merger corporate action.
@@ -281,6 +347,15 @@ message StockMerger {
 
   // The payable date for the corporate action.
   string payable_date = 10 [(sebuf.http.field_examples) = { values: ["2023-07-20"] }];
+
+  // The acquirer ISIN identifier.
+  string acquirer_isin = 11;
+
+  // The acquiree ISIN identifier.
+  string acquiree_isin = 12;
+
+  // The currency of the corporate action (ISO 4217).
+  string currency = 13 [(sebuf.http.field_examples) = { values: ["USD"] }];
 }
 
 // StockAndCashMerger represents a stock and cash merger corporate action.
@@ -317,6 +392,15 @@ message StockAndCashMerger {
 
   // The payable date for the corporate action.
   string payable_date = 11 [(sebuf.http.field_examples) = { values: ["2023-07-18"] }];
+
+  // The acquirer ISIN identifier.
+  string acquirer_isin = 12;
+
+  // The acquiree ISIN identifier.
+  string acquiree_isin = 13;
+
+  // The currency of the corporate action (ISO 4217).
+  string currency = 14 [(sebuf.http.field_examples) = { values: ["USD"] }];
 }
 
 // Redemption represents a redemption corporate action.
@@ -338,6 +422,12 @@ message Redemption {
 
   // The payable date for the corporate action.
   string payable_date = 6 [(sebuf.http.field_examples) = { values: ["2023-06-13"] }];
+
+  // The ISIN identifier.
+  string isin = 7;
+
+  // The currency of the corporate action (ISO 4217).
+  string currency = 8 [(sebuf.http.field_examples) = { values: ["USD"] }];
 }
 
 // NameChange represents a name/symbol change corporate action.
@@ -359,6 +449,15 @@ message NameChange {
 
   // The date when the corporate action is processed by Alpaca.
   string process_date = 6 [(sebuf.http.field_examples) = { values: ["2023-08-15"] }];
+
+  // The old ISIN identifier.
+  string old_isin = 7;
+
+  // The new ISIN identifier.
+  string new_isin = 8;
+
+  // The currency of the corporate action (ISO 4217).
+  string currency = 9 [(sebuf.http.field_examples) = { values: ["USD"] }];
 }
 
 // WorthlessRemoval represents a worthless removal corporate action.
@@ -374,6 +473,12 @@ message WorthlessRemoval {
 
   // The date when the corporate action is processed by Alpaca.
   string process_date = 4 [(sebuf.http.field_examples) = { values: ["2024-12-19"] }];
+
+  // The ISIN identifier.
+  string isin = 5;
+
+  // The currency of the corporate action (ISO 4217).
+  string currency = 6 [(sebuf.http.field_examples) = { values: ["USD"] }];
 }
 
 // RightsDistribution represents a rights distribution corporate action.
@@ -410,6 +515,144 @@ message RightsDistribution {
 
   // The expiration date for the rights.
   string expiration_date = 11 [(sebuf.http.field_examples) = { values: ["2024-05-14"] }];
+
+  // The source ISIN identifier.
+  string source_isin = 12;
+
+  // The new ISIN identifier.
+  string new_isin = 13;
+
+  // The currency of the corporate action (ISO 4217).
+  string currency = 14 [(sebuf.http.field_examples) = { values: ["USD"] }];
+}
+
+// PartialCall represents a partial call (partial redemption) corporate action.
+message PartialCall {
+  // The internal Alpaca identifier of the corporate action.
+  string id = 1;
+
+  // The stock symbol.
+  string symbol = 2;
+
+  // The CUSIP identifier.
+  string cusip = 3;
+
+  // The ISIN identifier.
+  string isin = 4;
+
+  // The currency of the corporate action (ISO 4217).
+  string currency = 5;
+
+  // The call price.
+  double price = 6;
+
+  // The dividend rate paid with the call.
+  double dividend_rate = 7;
+
+  // The lottery type: original or supplemental.
+  string lottery_type = 8;
+
+  // The lottery date.
+  string lottery_date = 9;
+
+  // The date the lottery results are published.
+  string results_publication_date = 10;
+
+  // The date when the corporate action is processed by Alpaca.
+  string process_date = 11;
+
+  // The record date for the corporate action.
+  string record_date = 12;
+
+  // The payable date for the corporate action.
+  string payable_date = 13;
+}
+
+// ReorganizationStockMovement is one security movement within a reorganization.
+message ReorganizationStockMovement {
+  // The stock symbol.
+  string symbol = 1;
+
+  // The CUSIP identifier.
+  string cusip = 2;
+
+  // The ISIN identifier.
+  string isin = 3;
+
+  // The source rate.
+  double source_rate = 4;
+
+  // The new rate.
+  double new_rate = 5;
+}
+
+// Reorganization represents a reorganization corporate action.
+message Reorganization {
+  // The internal Alpaca identifier of the corporate action.
+  string id = 1;
+
+  // The stock symbol.
+  string symbol = 2;
+
+  // The CUSIP identifier.
+  string cusip = 3;
+
+  // The ISIN identifier.
+  string isin = 4;
+
+  // The currency of the corporate action (ISO 4217).
+  string currency = 5;
+
+  // The cash rate per share.
+  double cash_rate = 6;
+
+  // The security movements of the reorganization.
+  repeated ReorganizationStockMovement stock_movements = 7;
+
+  // The date when the corporate action is processed by Alpaca.
+  string process_date = 8;
+
+  // The effective date of the reorganization.
+  string effective_date = 9;
+
+  // The payable date for the corporate action.
+  string payable_date = 10;
+}
+
+// CapitalGainsDistribution represents a capital gains distribution corporate action.
+message CapitalGainsDistribution {
+  // The internal Alpaca identifier of the corporate action.
+  string id = 1;
+
+  // The stock symbol.
+  string symbol = 2;
+
+  // The CUSIP identifier.
+  string cusip = 3;
+
+  // The ISIN identifier.
+  string isin = 4;
+
+  // The currency of the corporate action (ISO 4217).
+  string currency = 5;
+
+  // The long-term capital gains rate per share.
+  double long_term_rate = 6;
+
+  // The short-term capital gains rate per share.
+  double short_term_rate = 7;
+
+  // The date when the corporate action is processed by Alpaca.
+  string process_date = 8;
+
+  // The ex-date marks the cutoff point for shareholders to be credited.
+  string ex_date = 9;
+
+  // The record date for the corporate action.
+  string record_date = 10;
+
+  // The payable date for the corporate action.
+  string payable_date = 11;
 }
 
 // CorporateActions contains all types of corporate actions grouped by type.
@@ -452,6 +695,15 @@ message CorporateActions {
 
   // Rights distributions.
   repeated RightsDistribution rights_distributions = 13;
+
+  // Partial calls.
+  repeated PartialCall partial_calls = 14;
+
+  // Reorganizations.
+  repeated Reorganization reorganizations = 15;
+
+  // Capital gains distributions.
+  repeated CapitalGainsDistribution capital_gains_distributions = 16;
 }
 
 // GetCorporateActionsRequest is the request to get corporate actions data.
@@ -471,7 +723,8 @@ message GetCorporateActionsRequest {
   // A comma-separated list of corporate action types.
   // Supported types: reverse_split, forward_split, unit_split, cash_dividend,
   // stock_dividend, spin_off, cash_merger, stock_merger, stock_and_cash_merger,
-  // redemption, name_change, worthless_removal, rights_distribution.
+  // redemption, name_change, worthless_removal, rights_distribution,
+  // partial_call, reorganization, capital_gains_distribution.
   string types = 3 [
     (sebuf.http.query) = { name: "types" },
     (sebuf.http.field_examples) = { values: ["forward_split,reverse_split"] }
@@ -513,6 +766,20 @@ message GetCorporateActionsRequest {
   string sort = 9 [
     (sebuf.http.query) = { name: "sort" },
     (sebuf.http.field_examples) = { values: ["asc"] }
+  ];
+
+  // The region to filter by: us, non_us or all. Default: us.
+  string region = 10 [
+    (sebuf.http.query) = { name: "region" },
+    (sebuf.http.field_examples) = { values: ["us"] }
+  ];
+
+  // The data quality to return: complete (default) leaves out unprocessed
+  // records missing required fields such as the ex-date or CUSIP/ISIN; all
+  // returns them too.
+  string data_quality = 11 [
+    (sebuf.http.query) = { name: "data_quality" },
+    (sebuf.http.field_examples) = { values: ["complete"] }
   ];
 }
 

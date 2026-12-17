@@ -1313,7 +1313,8 @@ paths:
                     A comma-separated list of corporate action types.
                      Supported types: reverse_split, forward_split, unit_split, cash_dividend,
                      stock_dividend, spin_off, cash_merger, stock_merger, stock_and_cash_merger,
-                     redemption, name_change, worthless_removal, rights_distribution.
+                     redemption, name_change, worthless_removal, rights_distribution,
+                     partial_call, reorganization, capital_gains_distribution.
                   required: false
                   schema:
                     type: string
@@ -1353,6 +1354,21 @@ paths:
                 - name: sort
                   in: query
                   description: Sort data in ascending or descending order.
+                  required: false
+                  schema:
+                    type: string
+                - name: region
+                  in: query
+                  description: 'The region to filter by: us, non_us or all. Default: us.'
+                  required: false
+                  schema:
+                    type: string
+                - name: data_quality
+                  in: query
+                  description: |-
+                    The data quality to return: complete (default) leaves out unprocessed
+                     records missing required fields such as the ex-date or CUSIP/ISIN; all
+                     returns them too.
                   required: false
                   schema:
                     type: string
@@ -3047,7 +3063,8 @@ components:
                         A comma-separated list of corporate action types.
                          Supported types: reverse_split, forward_split, unit_split, cash_dividend,
                          stock_dividend, spin_off, cash_merger, stock_merger, stock_and_cash_merger,
-                         redemption, name_change, worthless_removal, rights_distribution.
+                         redemption, name_change, worthless_removal, rights_distribution,
+                         partial_call, reorganization, capital_gains_distribution.
                     example: forward_split,reverse_split
                 start:
                     type: string
@@ -3090,6 +3107,21 @@ components:
                         - asc
                     description: Sort data in ascending or descending order.
                     example: asc
+                region:
+                    type: string
+                    examples:
+                        - us
+                    description: 'The region to filter by: us, non_us or all. Default: us.'
+                    example: us
+                dataQuality:
+                    type: string
+                    examples:
+                        - complete
+                    description: |-
+                        The data quality to return: complete (default) leaves out unprocessed
+                         records missing required fields such as the ex-date or CUSIP/ISIN; all
+                         returns them too.
+                    example: complete
             description: GetCorporateActionsRequest is the request to get corporate actions data.
         GetCorporateActionsResponse:
             type: object
@@ -3158,6 +3190,18 @@ components:
                     type: array
                     items:
                         $ref: '#/components/schemas/RightsDistribution'
+                partialCalls:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/PartialCall'
+                reorganizations:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/Reorganization'
+                capitalGainsDistributions:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/CapitalGainsDistribution'
             description: CorporateActions contains all types of corporate actions grouped by type.
         ReverseSplit:
             type: object
@@ -3224,6 +3268,24 @@ components:
                         - "2023-08-24"
                     description: The payable date for the corporate action.
                     example: "2023-08-24"
+                newSymbol:
+                    type: string
+                    examples:
+                        - SLTE
+                    description: The new symbol, set only when the reverse split also changes the ticker.
+                    example: SLTE
+                newIsin:
+                    type: string
+                    description: The new ISIN identifier.
+                oldIsin:
+                    type: string
+                    description: The old ISIN identifier.
+                currency:
+                    type: string
+                    examples:
+                        - USD
+                    description: The currency of the corporate action (ISO 4217).
+                    example: USD
             description: ReverseSplit represents a reverse stock split corporate action.
         ForwardSplit:
             type: object
@@ -3290,6 +3352,15 @@ components:
                         - "2023-08-23"
                     description: The due bill redemption date.
                     example: "2023-08-23"
+                isin:
+                    type: string
+                    description: The ISIN identifier.
+                currency:
+                    type: string
+                    examples:
+                        - USD
+                    description: The currency of the corporate action (ISO 4217).
+                    example: USD
             description: ForwardSplit represents a forward stock split corporate action.
         UnitSplit:
             type: object
@@ -3375,6 +3446,21 @@ components:
                         - "2023-03-01"
                     description: The payable date for the corporate action.
                     example: "2023-03-01"
+                oldIsin:
+                    type: string
+                    description: The old ISIN identifier.
+                newIsin:
+                    type: string
+                    description: The new ISIN identifier.
+                alternateIsin:
+                    type: string
+                    description: The alternate ISIN identifier.
+                currency:
+                    type: string
+                    examples:
+                        - USD
+                    description: The currency of the corporate action (ISO 4217).
+                    example: USD
             description: UnitSplit represents a unit split corporate action.
         StockDividend:
             type: object
@@ -3428,6 +3514,22 @@ components:
                         - "2023-05-05"
                     description: The payable date for the corporate action.
                     example: "2023-05-05"
+                additionalRate:
+                    type: number
+                    examples:
+                        - 0.05
+                    format: double
+                    description: The additional shares received per share held (0.05 for a 5% stock dividend).
+                    example: 0.05
+                isin:
+                    type: string
+                    description: The ISIN identifier.
+                currency:
+                    type: string
+                    examples:
+                        - USD
+                    description: The currency of the corporate action (ISO 4217).
+                    example: USD
             description: StockDividend represents a stock dividend corporate action.
         CashDividend:
             type: object
@@ -3499,6 +3601,21 @@ components:
                 dueBillOffDate:
                     type: string
                     description: The due bill off date.
+                subType:
+                    type: string
+                    examples:
+                        - return_of_capital
+                    description: 'The dividend sub-type: interest or return_of_capital. Empty for a regular dividend.'
+                    example: return_of_capital
+                isin:
+                    type: string
+                    description: The ISIN identifier.
+                currency:
+                    type: string
+                    examples:
+                        - USD
+                    description: The currency of the corporate action (ISO 4217).
+                    example: USD
             description: CashDividend represents a cash dividend corporate action.
         SpinOff:
             type: object
@@ -3571,6 +3688,18 @@ components:
                 dueBillRedemptionDate:
                     type: string
                     description: The due bill redemption date.
+                newIsin:
+                    type: string
+                    description: The new ISIN identifier.
+                sourceIsin:
+                    type: string
+                    description: The source ISIN identifier.
+                currency:
+                    type: string
+                    examples:
+                        - USD
+                    description: The currency of the corporate action (ISO 4217).
+                    example: USD
             description: SpinOff represents a spin-off corporate action.
         CashMerger:
             type: object
@@ -3624,6 +3753,18 @@ components:
                         - "2023-07-17"
                     description: The payable date for the corporate action.
                     example: "2023-07-17"
+                acquirerIsin:
+                    type: string
+                    description: The acquirer ISIN identifier.
+                acquireeIsin:
+                    type: string
+                    description: The acquiree ISIN identifier.
+                currency:
+                    type: string
+                    examples:
+                        - USD
+                    description: The currency of the corporate action (ISO 4217).
+                    example: USD
             description: CashMerger represents a cash merger corporate action.
         StockMerger:
             type: object
@@ -3690,6 +3831,18 @@ components:
                         - "2023-07-20"
                     description: The payable date for the corporate action.
                     example: "2023-07-20"
+                acquirerIsin:
+                    type: string
+                    description: The acquirer ISIN identifier.
+                acquireeIsin:
+                    type: string
+                    description: The acquiree ISIN identifier.
+                currency:
+                    type: string
+                    examples:
+                        - USD
+                    description: The currency of the corporate action (ISO 4217).
+                    example: USD
             description: StockMerger represents a stock merger corporate action.
         StockAndCashMerger:
             type: object
@@ -3763,6 +3916,18 @@ components:
                         - "2023-07-18"
                     description: The payable date for the corporate action.
                     example: "2023-07-18"
+                acquirerIsin:
+                    type: string
+                    description: The acquirer ISIN identifier.
+                acquireeIsin:
+                    type: string
+                    description: The acquiree ISIN identifier.
+                currency:
+                    type: string
+                    examples:
+                        - USD
+                    description: The currency of the corporate action (ISO 4217).
+                    example: USD
             description: StockAndCashMerger represents a stock and cash merger corporate action.
         Redemption:
             type: object
@@ -3804,6 +3969,15 @@ components:
                         - "2023-06-13"
                     description: The payable date for the corporate action.
                     example: "2023-06-13"
+                isin:
+                    type: string
+                    description: The ISIN identifier.
+                currency:
+                    type: string
+                    examples:
+                        - USD
+                    description: The currency of the corporate action (ISO 4217).
+                    example: USD
             description: Redemption represents a redemption corporate action.
         NameChange:
             type: object
@@ -3844,6 +4018,18 @@ components:
                         - "2023-08-15"
                     description: The date when the corporate action is processed by Alpaca.
                     example: "2023-08-15"
+                oldIsin:
+                    type: string
+                    description: The old ISIN identifier.
+                newIsin:
+                    type: string
+                    description: The new ISIN identifier.
+                currency:
+                    type: string
+                    examples:
+                        - USD
+                    description: The currency of the corporate action (ISO 4217).
+                    example: USD
             description: NameChange represents a name/symbol change corporate action.
         WorthlessRemoval:
             type: object
@@ -3872,6 +4058,15 @@ components:
                         - "2024-12-19"
                     description: The date when the corporate action is processed by Alpaca.
                     example: "2024-12-19"
+                isin:
+                    type: string
+                    description: The ISIN identifier.
+                currency:
+                    type: string
+                    examples:
+                        - USD
+                    description: The currency of the corporate action (ISO 4217).
+                    example: USD
             description: WorthlessRemoval represents a worthless removal corporate action.
         RightsDistribution:
             type: object
@@ -3943,7 +4138,160 @@ components:
                         - "2024-05-14"
                     description: The expiration date for the rights.
                     example: "2024-05-14"
+                sourceIsin:
+                    type: string
+                    description: The source ISIN identifier.
+                newIsin:
+                    type: string
+                    description: The new ISIN identifier.
+                currency:
+                    type: string
+                    examples:
+                        - USD
+                    description: The currency of the corporate action (ISO 4217).
+                    example: USD
             description: RightsDistribution represents a rights distribution corporate action.
+        PartialCall:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: The internal Alpaca identifier of the corporate action.
+                symbol:
+                    type: string
+                    description: The stock symbol.
+                cusip:
+                    type: string
+                    description: The CUSIP identifier.
+                isin:
+                    type: string
+                    description: The ISIN identifier.
+                currency:
+                    type: string
+                    description: The currency of the corporate action (ISO 4217).
+                price:
+                    type: number
+                    format: double
+                    description: The call price.
+                dividendRate:
+                    type: number
+                    format: double
+                    description: The dividend rate paid with the call.
+                lotteryType:
+                    type: string
+                    description: 'The lottery type: original or supplemental.'
+                lotteryDate:
+                    type: string
+                    description: The lottery date.
+                resultsPublicationDate:
+                    type: string
+                    description: The date the lottery results are published.
+                processDate:
+                    type: string
+                    description: The date when the corporate action is processed by Alpaca.
+                recordDate:
+                    type: string
+                    description: The record date for the corporate action.
+                payableDate:
+                    type: string
+                    description: The payable date for the corporate action.
+            description: PartialCall represents a partial call (partial redemption) corporate action.
+        Reorganization:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: The internal Alpaca identifier of the corporate action.
+                symbol:
+                    type: string
+                    description: The stock symbol.
+                cusip:
+                    type: string
+                    description: The CUSIP identifier.
+                isin:
+                    type: string
+                    description: The ISIN identifier.
+                currency:
+                    type: string
+                    description: The currency of the corporate action (ISO 4217).
+                cashRate:
+                    type: number
+                    format: double
+                    description: The cash rate per share.
+                stockMovements:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/ReorganizationStockMovement'
+                processDate:
+                    type: string
+                    description: The date when the corporate action is processed by Alpaca.
+                effectiveDate:
+                    type: string
+                    description: The effective date of the reorganization.
+                payableDate:
+                    type: string
+                    description: The payable date for the corporate action.
+            description: Reorganization represents a reorganization corporate action.
+        ReorganizationStockMovement:
+            type: object
+            properties:
+                symbol:
+                    type: string
+                    description: The stock symbol.
+                cusip:
+                    type: string
+                    description: The CUSIP identifier.
+                isin:
+                    type: string
+                    description: The ISIN identifier.
+                sourceRate:
+                    type: number
+                    format: double
+                    description: The source rate.
+                newRate:
+                    type: number
+                    format: double
+                    description: The new rate.
+            description: ReorganizationStockMovement is one security movement within a reorganization.
+        CapitalGainsDistribution:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: The internal Alpaca identifier of the corporate action.
+                symbol:
+                    type: string
+                    description: The stock symbol.
+                cusip:
+                    type: string
+                    description: The CUSIP identifier.
+                isin:
+                    type: string
+                    description: The ISIN identifier.
+                currency:
+                    type: string
+                    description: The currency of the corporate action (ISO 4217).
+                longTermRate:
+                    type: number
+                    format: double
+                    description: The long-term capital gains rate per share.
+                shortTermRate:
+                    type: number
+                    format: double
+                    description: The short-term capital gains rate per share.
+                processDate:
+                    type: string
+                    description: The date when the corporate action is processed by Alpaca.
+                exDate:
+                    type: string
+                    description: The ex-date marks the cutoff point for shareholders to be credited.
+                recordDate:
+                    type: string
+                    description: The record date for the corporate action.
+                payableDate:
+                    type: string
+                    description: The payable date for the corporate action.
+            description: CapitalGainsDistribution represents a capital gains distribution corporate action.
         GetForexRatesRequest:
             type: object
             properties:
