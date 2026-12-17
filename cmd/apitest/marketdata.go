@@ -6,6 +6,8 @@ import (
 	"strings"
 	"time"
 
+	"google.golang.org/protobuf/reflect/protoreflect"
+
 	"github.com/sebastienmelki/alpaca-go/pkg/marketdata"
 )
 
@@ -120,9 +122,7 @@ func testMarketData() {
 	// Corporate Actions API
 	// =========================================================================
 	fmt.Println("Corporate Actions API:")
-	results = append(results,
-		testGetCorporateActions(ctx, client),
-	)
+	results = append(results, testGetCorporateActions(ctx, client)...)
 	fmt.Println()
 
 	// =========================================================================
@@ -854,22 +854,49 @@ func testGetMovers(ctx context.Context, client *marketdata.Client) TestResult {
 // Corporate Actions API Tests
 // =============================================================================
 
-func testGetCorporateActions(ctx context.Context, client *marketdata.Client) TestResult {
-	result := TestResult{Name: "GetCorporateActions"}
-	resp, err := client.V1Beta.GetCorporateActions(ctx, &marketdata.GetCorporateActionsRequest{
-		Symbols: stockSymbol,
-	})
-	if err != nil {
-		result.Error = err
-		printResult(result)
-		return result
+// testGetCorporateActions decodes every corporate-action type. The client
+// rejects unknown fields by default, so a field Alpaca sends that the proto
+// lacks fails the type's test. region and data_quality are widened to "all"
+// so non-US and incomplete records are decoded too.
+func testGetCorporateActions(ctx context.Context, client *marketdata.Client) []TestResult {
+	types := []string{
+		"reverse_split", "forward_split", "unit_split", "stock_dividend", "cash_dividend",
+		"spin_off", "cash_merger", "stock_merger", "stock_and_cash_merger", "redemption",
+		"name_change", "worthless_removal", "rights_distribution", "partial_call",
+		"reorganization", "capital_gains_distribution",
 	}
-	result.Success = true
-	ca := resp.CorporateActions
-	total := len(ca.GetCashDividends()) + len(ca.GetStockDividends()) + len(ca.GetForwardSplits()) + len(ca.GetReverseSplits())
-	result.Details = fmt.Sprintf("Got %d corporate actions", total)
-	printResult(result)
-	return result
+	start := time.Now().AddDate(-3, 0, 0).Format(time.DateOnly)
+	end := time.Now().Format(time.DateOnly)
+
+	results := make([]TestResult, 0, len(types))
+	for _, typ := range types {
+		result := TestResult{Name: "GetCorporateActions/" + typ}
+		resp, err := client.V1Beta.GetCorporateActions(ctx, &marketdata.GetCorporateActionsRequest{
+			Types:       typ,
+			Start:       start,
+			End:         end,
+			Region:      "all",
+			DataQuality: "all",
+			Limit:       1000,
+		})
+		if err != nil {
+			result.Error = err
+		} else {
+			events := 0
+			resp.GetCorporateActions().ProtoReflect().Range(func(f protoreflect.FieldDescriptor, v protoreflect.Value) bool {
+				events += v.List().Len()
+				return true
+			})
+			result.Success = true
+			result.Details = fmt.Sprintf("Decoded %d events", events)
+			if events == 0 {
+				result.Details = "No events since " + start + ": fields not exercised"
+			}
+		}
+		printResult(result)
+		results = append(results, result)
+	}
+	return results
 }
 
 // =============================================================================
