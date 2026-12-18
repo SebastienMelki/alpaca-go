@@ -1731,6 +1731,12 @@ func (c *marketDataBetaServiceClient) GetCorporateActions(ctx context.Context, r
 	if req.Sort != "" {
 		queryParams.Set("sort", fmt.Sprint(req.Sort))
 	}
+	if req.Region != "" {
+		queryParams.Set("region", fmt.Sprint(req.Region))
+	}
+	if req.DataQuality != "" {
+		queryParams.Set("data_quality", fmt.Sprint(req.DataQuality))
+	}
 	if len(queryParams) > 0 {
 		reqURL += "?" + queryParams.Encode()
 	}
